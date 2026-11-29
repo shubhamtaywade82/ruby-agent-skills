@@ -29,6 +29,6 @@ class CiToolchainSystemTest < Minitest::Test
     # Pinned to the v7.0.1 commit SHA (see the pin sweep). A tag ref is refused so
     # a future edit cannot silently reintroduce a movable reference.
     assert_includes combined, "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-    refute_match(/actions\/checkout@v\d/, combined)
+    refute_match(%r{actions/checkout@v\d}, combined)
   end
 end
