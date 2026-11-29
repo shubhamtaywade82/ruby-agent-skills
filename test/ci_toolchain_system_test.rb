@@ -26,7 +26,9 @@ class CiToolchainSystemTest < Minitest::Test
                          encoding: "UTF-8")
     combined = workflow + reusable
 
-    assert_includes combined, "actions/checkout@v7"
-    refute_includes combined, "actions/checkout@v4"
+    # Pinned to the v7.0.1 commit SHA (see the pin sweep). A tag ref is refused so
+    # a future edit cannot silently reintroduce a movable reference.
+    assert_includes combined, "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    refute_match(/actions\/checkout@v\d/, combined)
   end
 end

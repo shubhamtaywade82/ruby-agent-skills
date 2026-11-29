@@ -76,9 +76,9 @@ jobs:
     #       --health-retries 5
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1 branch
         with:
           ruby-version: ${{ inputs.ruby-version }}
           # Cache key includes the Ruby version, Gemfile.lock content, and

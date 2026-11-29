@@ -30,9 +30,9 @@ jobs:
     # set. Untrusted issue events never trigger an unconditional agent run.
     if: vars.AGENT_ISSUE_TRIAGE_ENABLED == 'true'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: ruby/setup-ruby@v1
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1 branch
         with:
           ruby-version: "3.3"
 
@@ -65,7 +65,7 @@ jobs:
 
       - name: Upload audit log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: agent-issue-triage-audit
           path: agent-audit.jsonl
