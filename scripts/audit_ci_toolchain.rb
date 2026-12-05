@@ -11,8 +11,11 @@ checkout_usages = []
 
 workflow_files.each do |path|
   text = File.read(path, encoding: "UTF-8")
-  text.scan(/actions\/checkout@(v\d+(?:\.\d+){0,2})/).flatten.each do |version|
-    checkout_usages << [path.delete_prefix(ROOT + "/"), version]
+  text.scan(/actions\/checkout@(?:([0-9a-f]{40})\s*#\s*(v\d+(?:\.\d+){0,2})|(v\d+(?:\.\d+){0,2}))/).each do |sha, comment_ver, tag_ver|
+    version = comment_ver || tag_ver
+    checkout_usages << [path.delete_prefix(ROOT + "/"), sha ? "#{sha.slice(0, 10)} (#{version})" : version]
+    next unless version
+
     major = version.delete_prefix("v").split(".").first.to_i
     errors << "#{path}: actions/checkout must use Node 24-compatible v5+; found #{version}" if major < 5
   end
