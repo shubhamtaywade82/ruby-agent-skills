@@ -26,7 +26,7 @@ class CiToolchainSystemTest < Minitest::Test
                          encoding: "UTF-8")
     combined = workflow + reusable
 
-    assert_match(/actions\/checkout@(?:v7|[0-9a-f]{40}\s+#\s*v7)/, combined)
+    assert_match(%r{actions/checkout@(?:v7|[0-9a-f]{40}\s+#\s*v7)}, combined)
     refute_includes combined, "actions/checkout@v4"
   end
 end

@@ -15,6 +15,7 @@ workflow_files.each do |path|
     version = comment_ver || tag_ver
     checkout_usages << [path.delete_prefix(ROOT + "/"), sha ? "#{sha.slice(0, 10)} (#{version})" : version]
     next unless version
+
     major = version.delete_prefix("v").split(".").first.to_i
     errors << "#{path}: actions/checkout must use Node 24-compatible v5+; found #{version}" if major < 5
   end
