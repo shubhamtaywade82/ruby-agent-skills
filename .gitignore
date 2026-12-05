@@ -22,3 +22,7 @@ benchmark-results/
 # Release build outputs
 dist/
 .railsforge
+
+# Python bytecode
+__pycache__/
+*.pyc
