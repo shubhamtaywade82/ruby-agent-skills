@@ -51,7 +51,7 @@ jobs:
           echo "skill_id=$SKILL_ID" >> "$GITHUB_OUTPUT"
 
       - name: Run ci-agent artifact-review
-        uses: shubhamtaywade82/ci-agent/action@01b4ad14e01012dab6c34dcff225bbb8c9c41c0c
+        uses: shubhamtaywade82/ci-agent/action@38a3cfe5ca30b10814ab21ec0764df20c7530207
         with:
           mode: artifact-review
           review-unit-file: .ci-agent/review-unit.json
