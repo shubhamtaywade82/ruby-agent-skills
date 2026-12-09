@@ -76,3 +76,46 @@ Legend:
 - [x] P0: Write the unified execution-control contract. Done on branch as `skills/agent-workflow/references/execution-control.md`, with six sections, each giving contract, mechanism, and evidence. It states which mechanisms this repository does not enforce, such as token budgets and host isolation.
 - [ ] P0: Add the six remaining adversarial fixtures. Not started. Each needs a reference, withheld checks, negative controls, an eval contract, registration, and count updates. This is multi-day work and is not in this change.
 - [ ] P2: Run the real routing and coding campaigns, baseline-versus-skills experiments, the multi-model campaign, and the hidden benchmark. Blocked: this needs authenticated provider CLIs and model access, which this environment does not have.
+
+## Review proposals (Iteration 201)
+
+Source: the Rails AI evaluation review and the ci-agent continuous-maintenance proposal. Items are recorded with their actual status. "Blocked" names what is missing.
+
+### Done on branch
+
+- [x] Correct stale inventory counts in README (450 patterns and 557 cases), CLAUDE.md (120 system tests), PUBLISHING (446 patterns, 33 × 3 routing decisions), and the Rails coverage doc (28 evaluations, 268 cases). Current values: 454 patterns, 624 cases, 123 system/contract tests, 47 × 3 = 141 routing decisions, 29 Rails evaluations and 273 cases. `audit_documentation_consistency.rb` now computes these claims and fails on drift.
+- [x] Declare `execution_model` for the 29 Rails fixtures (all `plain_ruby_model`) and enforce it in `audit_benchmark_quality.rb`. The Rails coverage doc states that these fixtures do not boot Rails, Active Record, Active Support or a database.
+- [x] Make the Rails verifier's `tests` check fail when an agent-editable fixture test removes, edits or reorders an original assertion. Verified by a regression test: the previous verifier passed a weakened workspace test. Scope: Rails verifier only.
+- [x] RA-001: deterministic review-unit selector, `bin/skill-review-next`. It selects exactly one registered skill per run and never calls a model. Limit: it reads the manifest and skill directories, and it does not run in CI.
+- [x] RA-002 (partial): ledger schema validation, the priority order (never-reviewed, then content-changed, then oldest review), and a record-after-verification helper that does not mutate its input. Not done: finding classification, deduplication of unchanged findings, and a dedicated CI state branch for the ledger.
+- [x] Fix the Iteration 46 repository completeness inventory heading, which read as current. It is now labelled a historical snapshot.
+
+### Open in this repository (not blocked)
+
+- [ ] Resolve overlapping ownership: `rails-security` / `rails-security-engineering`, and `rails-authorization` / `rails-cross-boundary-authorization-security`. Use routing confusion and campaign evidence before any merge or boundary change. Not started.
+- [ ] Declare Rails/Ruby compatibility for version-sensitive skills. No `SKILL.md` declares `compatibility:`, and the manifest has no per-skill compatibility entries, so the runtime-compatibility checker has nothing to evaluate for skills. Not started.
+- [ ] Add positive framework-version records with `source_url` to `framework-drift.yml`. It currently records only removed or deprecated APIs. Not started.
+- [ ] Extend the weakened-test check to the other verifiers that call `FixtureTestRun`, after confirming each one's positive controls. `verify_design_pattern_eval.rb` reads `test_modified` only, and the other six do not read either flag. Not started.
+- [ ] Real Rails application fixtures for `active-record-contract` and the authorization evaluations: a bootable app with its own Gemfile, a verifier path that runs under Bundler, and then `execution_model: rails_application`. The enforcement already exists, so a Gemfile with `gem "rails"` cannot be declared plain. Not started; this is large.
+- [ ] Multi-session (Rails Stage 3-style) campaign: a fresh session per ticket, durable handoff, and contract preservation across tickets. Needs an agent adapter. Not started.
+- [ ] Composed `rails-production-readiness` evaluation that references the domain owners. It should not become a new large skill. Not started.
+- [ ] Context-consumption metrics: skills activated, tokens loaded, references loaded, and unused context. Not started.
+- [ ] Committed scored results for paired skills/baseline runs. `agent-recordings/recorded-model-campaign-v1/` contains `recording.json` files only, with no grades. Before claiming graded results, confirm whether Iteration 187's grading output exists anywhere in the repository. Not verified.
+- [ ] LeMans: the proposal cites `genai-io/awesome-agent-evals` as LeMans. The harness is `github.com/rails/lemans`, which restores test files from a pre-run snapshot before grading. Evaluate it against the actual README before any adoption. Not started.
+- [ ] RA-004 (partial): the weekly `skill-quality-audit.yml` is not added. Existing push and PR CI already runs `bin/validate`, so a schedule needs a stated reason. Open.
+
+### Blocked: other repositories
+
+- [ ] CA-001 (ci-agent): run the source-disclosure authorization check before any model request, and reject any proposed patch path outside the set of files shown to the model. Must be complete before any scheduled autofix is enabled. Blocked: `ci-agent` is not attached to this session, and GitHub access here is limited to `shubhamtaywade82/ruby-agent-skills`.
+- [ ] CA-002 (ci-agent): generic `artifact-review` mode with a strict structured-finding schema. Blocked: same as CA-001.
+- [ ] RA-003: weekly approved-issue correction through `fix-issue`. Blocked on CA-001, CA-002, and the path policy in the proposal.
+- [ ] RA-004 (workflows): `skill-review.yml` and `skill-autofix.yml`. Blocked on CA-002, a pinned action commit SHA, and a short-lived GitHub App token. Do not use a personal access token.
+- [ ] RA-005: paired multi-model review and correction evaluation, recording model tag, prompt version, tokens, latency, and accepted findings. Blocked: Ollama Cloud credentials, and the decision below.
+- [ ] Deterministic finding classifier (eligibility by category, confidence, and file scope). Blocked on the CA-002 finding schema.
+- [ ] RFE, agentic-sdlc-kit, and agent-memory-kit integration. These are outside this repository and not accessible from this session.
+
+### Decisions needed from the owner
+
+- Attach `ci-agent` to this session so CA-001 can start?
+- Approve sending public skill content to Ollama Cloud for review? The proposal's data policy assumes yes for this public repository, but that needs explicit approval. Until then, no model call is made.
+- Provide Ollama Cloud credentials through the session's credential form when RA-005 starts.
