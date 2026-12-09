@@ -14,6 +14,12 @@ The public campaign now covers all 29 evaluation files. The benchmark-quality au
 
 **Current campaign coverage:** 29 evaluations / 273 cases.
 
+## Execution model
+
+The registered Rails fixtures are 29 plain-Ruby boundary models. Each runs a Minitest contract against a Ruby implementation seam. None boots Rails, Active Record, Active Support or a database, so a passing result shows that the implementation satisfies the boundary contract. It does not show that the code works inside a Rails application.
+
+`benchmarks/rails/fixtures.yml` declares `execution_model` for the registry. `scripts/audit_benchmark_quality.rb` rejects a declaration that disagrees with the fixture files, so a fixture that gains a bootable Rails application must be declared `rails_application`. No such fixture exists yet.
+
 ## Campaign contract
 
 The Rails campaign uses:

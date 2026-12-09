@@ -1,6 +1,15 @@
 version: 2
 source: rails-framework-v2
 description: Disposable Rails-boundary fixtures for incremental public benchmark coverage.
+# execution_model describes how a fixture runs, not what it is about:
+#   plain_ruby_model  - a Minitest contract against a Ruby implementation seam;
+#                       no Rails, Active Record or database is booted.
+#   rails_application - a bootable Rails app (Gemfile with rails and
+#                       config/application.rb) exercised by the verifier.
+# scripts/audit_benchmark_quality.rb rejects a declaration that disagrees with
+# the fixture's files. Every fixture in this registry is currently a
+# plain_ruby_model.
+execution_model: plain_ruby_model
 
 fixtures:
   action-controller-contract:

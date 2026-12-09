@@ -48,7 +48,7 @@ class DocumentationConsistencySystemTest < Minitest::Test
       %w[README.md RELEASE.md CHANGELOG.md skill-manifest.yml CLAUDE.md AGENTS.md
          docs/IMPLEMENTATION_HANDOFF.md docs/ITERATIONS.md
          docs/PUBLISHING.md docs/RAILS_BENCHMARK_COVERAGE.md
-         benchmarks/rails/campaign.yml
+         benchmarks/rails/campaign.yml benchmarks/rails/fixtures.yml
          docs/INSTALLATION.md bin/install].each do |path|
         text = source(path)
         text = edits[path].call(text) if edits.key?(path)

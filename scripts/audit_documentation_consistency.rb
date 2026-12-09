@@ -184,6 +184,15 @@ unresolved_rails_ids = rails_eval_ids - cases_by_eval_id.keys
 errors << "benchmarks/rails/campaign.yml references unknown evaluations: #{unresolved_rails_ids.join(", ")}" unless unresolved_rails_ids.empty?
 rails_evaluation_count = rails_eval_ids.length
 rails_case_count = rails_eval_ids.sum { |id| cases_by_eval_id.fetch(id, 0) }
+rails_registry_path = File.join(root, "benchmarks", "rails", "fixtures.yml")
+rails_registry = if File.file?(rails_registry_path)
+                   YAML.safe_load(File.read(rails_registry_path, encoding: "UTF-8"), permitted_classes: [], aliases: false)
+                 else
+                   {}
+                 end
+plain_model_count = Hash(rails_registry["fixtures"]).count do |_id, fixture|
+  fixture.is_a?(Hash) && fixture.fetch("execution_model", rails_registry["execution_model"]).to_s == "plain_ruby_model"
+end
 
 routing_expected = routing_case_count.nil? ? [] : [routing_case_count, repetitions, routing_case_count * repetitions]
 claim_rules = [
@@ -200,7 +209,9 @@ claim_rules = [
   { label: "Rails public evaluations", files: %w[docs/RAILS_BENCHMARK_COVERAGE.md],
     pattern: /(\d+)\*{0,2} (?:public )?evaluation (?:files|evaluations)\b/, expected: [rails_evaluation_count] },
   { label: "Rails cases", files: %w[docs/RAILS_BENCHMARK_COVERAGE.md],
-    pattern: /(\d+)\*{0,2} cases\b/, expected: [rails_case_count] }
+    pattern: /(\d+)\*{0,2} cases\b/, expected: [rails_case_count] },
+  { label: "Rails plain-Ruby boundary models", files: %w[docs/RAILS_BENCHMARK_COVERAGE.md],
+    pattern: /(\d+) plain-Ruby boundary models/, expected: [plain_model_count] }
 ]
 claim_rules << { label: "routing campaign", files: %w[docs/PUBLISHING.md],
                  pattern: /(\d+) cases × (\d+) repetitions = (\d+) routing decisions/, expected: routing_expected } unless routing_expected.empty?
