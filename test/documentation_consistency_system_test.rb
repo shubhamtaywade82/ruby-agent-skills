@@ -44,8 +44,11 @@ class DocumentationConsistencySystemTest < Minitest::Test
       FileUtils.mkdir_p(File.join(dir, "docs"))
       FileUtils.cp_r(File.join(ROOT, "docs", "releases"), File.join(dir, "docs"))
       FileUtils.mkdir_p(File.join(dir, "bin"))
-      %w[README.md RELEASE.md CHANGELOG.md skill-manifest.yml
+      FileUtils.mkdir_p(File.join(dir, "benchmarks", "rails"))
+      %w[README.md RELEASE.md CHANGELOG.md skill-manifest.yml CLAUDE.md AGENTS.md
          docs/IMPLEMENTATION_HANDOFF.md docs/ITERATIONS.md
+         docs/PUBLISHING.md docs/RAILS_BENCHMARK_COVERAGE.md
+         benchmarks/rails/campaign.yml
          docs/INSTALLATION.md bin/install].each do |path|
         text = source(path)
         text = edits[path].call(text) if edits.key?(path)
@@ -125,6 +128,29 @@ class DocumentationConsistencySystemTest < Minitest::Test
 
     refute status.success?
     assert_includes stderr, "README.md names no release version"
+  end
+
+  def test_documentation_audit_detects_stale_pattern_count_in_current_docs
+    stderr, status = audit_with("docs/PUBLISHING.md" => ->(text) { text.sub("454-pattern catalog", "446-pattern catalog") })
+
+    refute status.success?
+    assert_includes stderr, "docs/PUBLISHING.md states [446] for implementation patterns"
+  end
+
+  def test_documentation_audit_detects_stale_rails_campaign_inventory
+    stderr, status = audit_with("docs/RAILS_BENCHMARK_COVERAGE.md" => ->(text) { text.sub("**273 cases**", "**268 cases**") })
+
+    refute status.success?
+    assert_includes stderr, "docs/RAILS_BENCHMARK_COVERAGE.md states [268] for Rails cases"
+  end
+
+  def test_documentation_audit_detects_stale_routing_inventory_in_publishing_guide
+    stderr, status = audit_with(
+      "docs/PUBLISHING.md" => ->(text) { text.sub("47 cases × 3 repetitions = 141", "33 cases × 3 repetitions = 99") }
+    )
+
+    refute status.success?
+    assert_includes stderr, "docs/PUBLISHING.md states [33, 3, 99] for routing campaign"
   end
 
   def test_validator_invokes_this_system_test

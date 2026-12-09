@@ -8,11 +8,11 @@ The first campaign is intentionally incremental. It does not claim that every Ra
 
 ## Current coverage
 
-The Rails corpus contains **28 public evaluation files** covering **268 cases**.
+The Rails corpus contains **29 public evaluation files** covering **273 cases**.
 
-The public campaign now covers all 28 evaluation files. The benchmark-quality audit requires complete Rails campaign coverage, so no public Rails evaluation is treated as unmeasured.
+The public campaign now covers all 29 evaluation files. The benchmark-quality audit requires complete Rails campaign coverage, so no public Rails evaluation is treated as unmeasured.
 
-**Current campaign coverage:** 28 evaluations / 268 cases.
+**Current campaign coverage:** 29 evaluations / 273 cases.
 
 ## Campaign contract
 
