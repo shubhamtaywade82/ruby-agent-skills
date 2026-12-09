@@ -213,8 +213,11 @@ claim_rules = [
   { label: "Rails plain-Ruby boundary models", files: %w[docs/RAILS_BENCHMARK_COVERAGE.md],
     pattern: /(\d+) plain-Ruby boundary models/, expected: [plain_model_count] }
 ]
-claim_rules << { label: "routing campaign", files: %w[docs/PUBLISHING.md],
-                 pattern: /(\d+) cases × (\d+) repetitions = (\d+) routing decisions/, expected: routing_expected } unless routing_expected.empty?
+unless routing_expected.empty?
+  claim_rules << { label: "routing campaign", files: %w[docs/PUBLISHING.md],
+                   pattern: /(\d+) cases × (\d+) repetitions = (\d+) routing decisions/,
+                   expected: routing_expected }
+end
 
 claim_rules.each do |rule|
   observed = rule[:files].flat_map do |relative|

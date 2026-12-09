@@ -18,7 +18,9 @@ module RubyAgentSkills
   # so `test_weakened` reports whether that copy dropped or altered any original
   # line. Extending the file is allowed; weakening it is not.
   module FixtureTestRun
-    Result = Struct.new(:stdout, :stderr, :status, :test_modified, :test_weakened, keyword_init: true) do
+    Result = Struct.new(
+      :stdout, :stderr, :status, :test_modified, :test_weakened, keyword_init: true
+    ) do
       def success?
         status.success?
       end
