@@ -206,3 +206,11 @@ Load only when needed; each reference is one level deep.
 This repository-local workflow is based on the external Agent Skills methodology, adapted to the Ruby/Rails skill library and its existing validation/evaluation architecture. It is workflow guidance rather than source-book content.
 
 The implementation loop (test-first at agreed seams, focused tests per slice, one full-suite run, review before commit) is adapted from the `implement` skill in https://github.com/mattpocock/skills (MIT License, Copyright (c) 2026 Matt Pocock).
+
+### Rails AI Alignment & Official Primary Sources
+
+For Ruby on Rails tasks, align workflow and token budget with [Rails and AI](https://rubyonrails.org/ai):
+
+- **Convention Over Configuration:** Follow standard Rails directory, naming, and command conventions (`app/*`, `config/routes.rb`, `bin/rails test` / `bundle exec rspec`) before introducing extra abstractions.
+- **Token Efficiency:** Prefer concise, idiomatic Ruby/Rails and bounded code-intelligence queries (`kit_code_context` / `rfe_get_source`) over broad file dumps.
+- **Official Primary References:** Verify framework behavior against [Rails Guides](https://guides.rubyonrails.org/), [Rails API](https://api.rubyonrails.org/), and the official [Rails Reference Apps](https://rubyonrails.org/docs/reference-apps) (Campfire, Writebook, Fizzy).
