@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Run bounded draft-PR autofix on approved skill issue
-        uses: shubhamtaywade82/ci-agent/action@f55e2867ccbc4311a091db5bbd79a2a9ea89e963
+        uses: shubhamtaywade82/ci-agent/action@01b4ad14e01012dab6c34dcff225bbb8c9c41c0c
         with:
           mode: fix-issue
           issue-number: ${{ inputs.issue_number }}
