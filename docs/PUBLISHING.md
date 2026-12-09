@@ -19,7 +19,7 @@ Not part of the standard, so not adopted: top-level `version`, `triggers`, or `p
 - **One skill, or a few:** `npx skills add shubhamtaywade82/ruby-agent-skills --skill rails-active-record`.
   - Use `--list` to browse first, and `-a claude-code` (or another agent) to choose where it goes.
   - Agents load only each skill's name and description at startup, then the full `SKILL.md` when the skill is used.
-- **The full pack** (skills plus the 446-pattern catalog, the routing contract, and provenance verification): `bin/install` from a release tag (see `docs/INSTALLATION.md`).
+- **The full pack** (skills plus the 454-pattern catalog, the routing contract, and provenance verification): `bin/install` from a release tag (see `docs/INSTALLATION.md`).
   - Skills refer to patterns by name. With a CLI install the pattern catalog is absent; the skills still apply, but without those implementation shapes.
 
 ## Publishing channels
