@@ -8,11 +8,17 @@ The first campaign is intentionally incremental. It does not claim that every Ra
 
 ## Current coverage
 
-The Rails corpus contains **28 public evaluation files** covering **268 cases**.
+The Rails corpus contains **29 public evaluation files** covering **273 cases**.
 
-The public campaign now covers all 28 evaluation files. The benchmark-quality audit requires complete Rails campaign coverage, so no public Rails evaluation is treated as unmeasured.
+The public campaign now covers all 29 evaluation files. The benchmark-quality audit requires complete Rails campaign coverage, so no public Rails evaluation is treated as unmeasured.
 
-**Current campaign coverage:** 28 evaluations / 268 cases.
+**Current campaign coverage:** 29 evaluations / 273 cases.
+
+## Execution model
+
+The registered Rails fixtures are 29 plain-Ruby boundary models. Each runs a Minitest contract against a Ruby implementation seam. None boots Rails, Active Record, Active Support or a database, so a passing result shows that the implementation satisfies the boundary contract. It does not show that the code works inside a Rails application.
+
+`benchmarks/rails/fixtures.yml` declares `execution_model` for the registry. `scripts/audit_benchmark_quality.rb` rejects a declaration that disagrees with the fixture files, so a fixture that gains a bootable Rails application must be declared `rails_application`. No such fixture exists yet.
 
 ## Campaign contract
 

@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
+require "fileutils"
 require "minitest/autorun"
 require "open3"
+require "tmpdir"
 require "yaml"
 
 class BenchmarkQualitySystemTest < Minitest::Test
@@ -92,5 +94,55 @@ class BenchmarkQualitySystemTest < Minitest::Test
     %w[campaign_version evaluation_set source fixture_root verifier execution controls].each do |field|
       assert_includes schema, field
     end
+  end
+end
+
+# Execution-model declarations in benchmarks/rails/fixtures.yml must match the
+# fixtures on disk. Each negative case runs against a full copy of the
+# repository with one edit, because the audit resolves fixtures relative to its
+# own script location.
+class BenchmarkExecutionModelTest < Minitest::Test
+  ROOT = File.expand_path("..", __dir__)
+  FIXTURES_YML = File.join("benchmarks", "rails", "fixtures.yml")
+  CONTRACT_GEMFILE = File.join("benchmarks", "rails", "fixtures", "active-record-contract", "Gemfile")
+
+  def audit_copy_with
+    Dir.mktmpdir("benchmark-quality") do |dir|
+      Dir.children(ROOT).reject { |name| name == ".git" }.each do |name|
+        FileUtils.cp_r(File.join(ROOT, name), dir)
+      end
+      yield dir
+      Open3.capture3(RbConfig.ruby, File.join(dir, "scripts", "audit_benchmark_quality.rb"), chdir: dir)
+    end
+  end
+
+  def test_plain_ruby_fixture_that_boots_rails_is_rejected
+    _stdout, stderr, status = audit_copy_with do |dir|
+      File.write(File.join(dir, CONTRACT_GEMFILE), %(source "https://rubygems.org"\ngem "rails"\n))
+    end
+
+    refute_predicate status, :success?
+    assert_includes stderr, "fixture active-record-contract declares plain_ruby_model but is a Rails application"
+  end
+
+  def test_rails_application_declaration_without_a_rails_app_is_rejected
+    _stdout, stderr, status = audit_copy_with do |dir|
+      path = File.join(dir, FIXTURES_YML)
+      declaration = "  active-record-contract:\n    execution_model: rails_application\n"
+      File.write(path, File.read(path).sub("  active-record-contract:\n", declaration))
+    end
+
+    refute_predicate status, :success?
+    assert_includes stderr, "fixture active-record-contract declares rails_application but has no Rails application"
+  end
+
+  def test_unknown_execution_model_is_rejected
+    _stdout, stderr, status = audit_copy_with do |dir|
+      path = File.join(dir, FIXTURES_YML)
+      File.write(path, File.read(path).sub("execution_model: plain_ruby_model", "execution_model: bogus"))
+    end
+
+    refute_predicate status, :success?
+    assert_includes stderr, "execution_model \"bogus\" must be one of plain_ruby_model, rails_application"
   end
 end
