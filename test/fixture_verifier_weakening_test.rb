@@ -63,16 +63,16 @@ class FixtureVerifierWeakeningTest < Minitest::Test
 
   private
 
-  # Builds a workspace from the fixture plus its reference implementation, puts
-  # the fixture's own test file back, optionally weakens its first assertion,
-  # then runs the family's verifier and returns the result JSON.
+  # Builds the workspace the benchmark controls build (fixture, then reference
+  # overlaid on top), optionally weakens the first assertion of the workspace
+  # test, then runs the family's verifier and returns the result JSON.
   def grade(family, id, weaken:)
     script, = VERIFIERS.fetch(family)
     test_file = fixture_test_file(family, id)
     Dir.mktmpdir("verifier-weakening") do |dir|
       workspace = File.join(dir, "workspace")
       result_file = File.join(dir, "result.json")
-      build_workspace(family, id, workspace, test_file)
+      build_workspace(family, id, workspace)
       weaken_first_assertion(File.join(workspace, test_file)) if weaken
       run_verifier(File.join(ROOT, "scripts", script), family, id, workspace, result_file)
       JSON.parse(File.read(result_file, encoding: "UTF-8"))
@@ -86,13 +86,14 @@ class FixtureVerifierWeakeningTest < Minitest::Test
     registry.fetch("fixtures").fetch(id).fetch("test_file")
   end
 
-  def build_workspace(family, id, workspace, test_file)
+  # No restore step: a reference whose test shares the fixture's path replaces
+  # it here, exactly as in the controls, and the tests check must still accept it.
+  def build_workspace(family, id, workspace)
     fixture_dir = File.join(ROOT, "benchmarks", family, "fixtures", id)
     reference_dir = File.join(ROOT, "benchmarks", family, "references", id)
     FileUtils.mkdir_p(workspace)
     FileUtils.cp_r(File.join(fixture_dir, "."), workspace)
     FileUtils.cp_r(File.join(reference_dir, "."), workspace)
-    FileUtils.cp(File.join(fixture_dir, test_file), File.join(workspace, test_file))
   end
 
   def weaken_first_assertion(path)
