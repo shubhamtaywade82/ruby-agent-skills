@@ -1,0 +1,32 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Chooses exactly one registered skill to review and prints the selection as
+# JSON. It never calls a model and never writes the ledger: persisting a review
+# is the caller's job, after the review has passed verification.
+require "json"
+require "optparse"
+require_relative "../lib/ruby_agent_skills/skill_review_queue"
+
+options = { root: File.expand_path("..", __dir__), ledger: nil, skill_id: nil }
+OptionParser.new do |opts|
+  opts.banner = "usage: ruby bin/skill-review-next [--root PATH] [--ledger PATH] [--skill-id ID]"
+  opts.on("--root PATH", "Repository root (default: this checkout)") { |value| options[:root] = File.expand_path(value) }
+  opts.on("--ledger PATH", "Review ledger JSON; omitted means no reviews are recorded") { |value| options[:ledger] = File.expand_path(value) }
+  opts.on("--skill-id ID", "Review this registered skill instead of selecting one") { |value| options[:skill_id] = value }
+end.parse!
+
+begin
+  queue = RubyAgentSkills::SkillReviewQueue.from_repository(options[:root])
+  selection =
+    if options[:skill_id]
+      queue.explicit(options[:skill_id])
+    else
+      ledger = options[:ledger] ? JSON.parse(File.read(options[:ledger], encoding: "UTF-8")) : RubyAgentSkills::SkillReviewQueue.empty_ledger
+      queue.select(ledger)
+    end
+  puts JSON.pretty_generate(selection.to_h)
+rescue RubyAgentSkills::SkillReviewQueue::Error, JSON::ParserError, Errno::ENOENT => e
+  warn "ERROR: #{e.message}"
+  exit 1
+end
