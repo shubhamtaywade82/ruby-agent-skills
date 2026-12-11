@@ -103,6 +103,7 @@ Load only the reference for the boundary being changed, before changing behavior
 Money as scale-fixed `BigDecimal` with explicit rounding, posted through a balancing journal:
 
 ```ruby
+# frozen_string_literal: true
 # config/initializers/money.rb
 MoneyScale = 10              # decimal(20, 10): prices fit, sums fit, scale is fixed
 ROUNDING = BigDecimal::ROUND_HALF_UP   # fees round half-up, decided by name, once

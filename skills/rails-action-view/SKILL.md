@@ -14,7 +14,6 @@ This skill owns Action View-specific runtime behavior as well as routine templat
 
 Compose with:
 
-- rails-action-view for presentation responsibility and basic template/form conventions;
 - rails-action-controller for controller/render/redirect response semantics;
 - rails-i18n for locale resolution and localization context;
 - rails-action-text for persisted rich text;
