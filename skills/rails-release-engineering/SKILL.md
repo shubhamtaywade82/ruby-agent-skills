@@ -237,7 +237,7 @@ Release gates as an executable script: the same checks that gate the tag are the
 # bin/release-verify - run before tagging a release
 GATES = [
   "bin/rails zeitwerk:check",
-  "bin/rails db:migrate:status",     # fails on pending/down migrations
+  "bin/rails db:migrate",            # applies pending migrations (db:migrate:status is display-only)
   "bin/rails test",
   "bin/rails assets:precompile"
 ].freeze
@@ -381,7 +381,7 @@ then debug from evidence.
 
 ### Reference example
 
-A Kamal deployment definition with the Rails 8 healthcheck wired to the standard /up endpoint.
+A Kamal 2 deployment definition: the proxy healthchecks `/up` by default, and the servers list is either a plain host array or a roles map.
 
 ```yaml
 # config/deploy.yml (Kamal 2)
@@ -389,9 +389,9 @@ service: billing-app
 image: registry.example.com/billing-app
 
 servers:
-  - web:
-      hosts:
-        - 203.0.113.10
+  web:
+    hosts:
+      - 203.0.113.10
 
 registry:
   username: deploy
@@ -404,8 +404,10 @@ env:
   secret:
     - RAILS_MASTER_KEY
 
-healthcheck:
-  path: /up
+# Kamal 2: healthcheck lives under proxy: and /up is the default
+proxy:
+  healthcheck:
+    path: /up
 ```
 
 ### Agent review checklist

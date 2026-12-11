@@ -14,7 +14,7 @@ A dependable LLM integration isolates the provider behind an adapter, bounds eve
 
 Core flow:
 
-```
+```text
 isolate the provider behind one adapter
 -> bound the call: timeout, retries, token and cost budgets
 -> validate structured output against a schema

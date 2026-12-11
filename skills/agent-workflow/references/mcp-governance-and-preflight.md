@@ -47,7 +47,7 @@ ruby bin/mcp-preflight \
 | `--policy PATH` | Permission policy YAML; defaults to this pack's `mcp/permissions.yml` |
 | `--server NAME` | Exact key under `mcpServers` |
 | `--tool NAME` | Exact name returned by the live `tools/list` response |
-| `--profile NAME` | `inspect`, `test`, `debug`, `console`, or `maintenance` |
+| `--profile NAME` | `inspect`, `test`, `debug`, `console`, `maintenance`, or a companion profile (`database_admin`, `browser_automation`, `version_control`, `external_context`) |
 | `--environment NAME` | `development`, `test`, `staging`, or `production` |
 | `--cwd PATH` | Override the STDIO server's working directory |
 | `--timeout SECONDS` | Per-request timeout, default 5 seconds, maximum 30 |

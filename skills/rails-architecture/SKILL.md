@@ -157,7 +157,7 @@ The traditional thin-controller/richer-domain guidance is useful, but do not tur
 
 ## Rails code-quality review
 
-_Merged from the retired `rails-architecture` skill._
+_Merged from the retired `rails-best-practices` skill._
 
 ### Repository inspection
 

@@ -14,7 +14,7 @@ Financial bugs are quiet: totals drift by cents, balances go negative under conc
 
 Core flow:
 
-```
+```text
 choose exact numeric representation
 -> fix precision and scale at the schema boundary
 -> make every rounding an explicit, named decision
@@ -111,7 +111,7 @@ class PostingService
   # One event, one posting: the idempotency key is the business event's identity.
   def post(event)
     ActiveRecord::Base.transaction do
-      JournalEntry.create!(event_id: event.id) # unique index on event_id
+      entry = JournalEntry.create!(event_id: event.id) # unique index on event_id
       JournalPosting.create!(
         entry: entry, account: cash_account(event),
         amount: -event.amount, currency: event.currency
@@ -185,7 +185,7 @@ Report representation choices, rounding decisions, the balancing invariant, the 
 
 ## Source foundation
 
-- Ruby BigDecimal documentation: https://docs.ruby-lang.org/en/master/BigDecimal.html
+- Ruby BigDecimal documentation: https://docs.ruby-lang.org/en/3.4/BigDecimal.html
 - Ruby JSON parsing and Float precision: https://docs.ruby-lang.org/en/master/JSON.html
 - PostgreSQL numeric type (precision/scale): https://www.postgresql.org/docs/current/datatype-numeric.html
 - Rails Active Record migrations: https://guides.rubyonrails.org/active_record_migrations.html
