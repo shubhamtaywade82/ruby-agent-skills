@@ -286,7 +286,7 @@ For a production-grade Rails monolith or API, combine these layers:
 1. **Routing & conventions:** this pack's `bin/mcp-server` + the owning skills (`rails-active-record`, `rails-action-controller`, `rails-test-engineering`, and the rest).
 2. **Context:** `rails-mcp-server` for structural ground truth, or `rails-ai-context` when you need higher tool coverage and confidence-tagged inferences.
 3. **Conventions:** an external skills pack (37signals-skills, rails-skills, superpowers-ruby, or majestic-rails) only when the project explicitly follows that style; otherwise rely on this pack's domain skills.
-4. **Runtime:** `rails-console-mcp` (with Docker/K8s support) for live data and `debug-mcp` for deep debugging, both scoped to disposable environments.
+4. **Runtime:** `ruby-console-mcp` (with Docker/remote console support) for live data and `debug-mcp` for deep debugging, both scoped to disposable environments.
 5. **Verification:** `coatepec` for fast, isolated RSpec runs and a Task Completion Verifier MCP for self-checks.
 6. **Production integration:** Sentry MCP for error monitoring, Postgres MCP Pro for database health, GitHub MCP for workflow automation.
 7. **Security:** `hitch-rails` for OAuth 2.1 authentication on any exposed MCP endpoints; application-side authorization per `rails-authorization`.

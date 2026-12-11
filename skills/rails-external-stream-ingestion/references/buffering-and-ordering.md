@@ -18,10 +18,10 @@ Ruby's `SizedQueue` is the primitive for bounded hand-off between a callback thr
 @client.on_tick do |payload|
   event = normalize(payload) or next
   begin
-    @buffer << event              # non-blocking push
+    @buffer.push(event, true)      # non_block: raises ThreadError when full
   rescue ThreadError
     dropped_oldest = @buffer.shift # drop-oldest policy: bounded by design
-    @buffer << event
+    @buffer.push(event, false)
     count_drop(:overflow, dropped_oldest)
   end
 end

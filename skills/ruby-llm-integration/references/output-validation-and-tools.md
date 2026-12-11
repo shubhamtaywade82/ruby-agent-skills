@@ -29,6 +29,7 @@ class LLM::ValidatedOutput
 
   def parse_and_validate
     @result = JSON.parse(@raw)             # fenced code blocks stripped first
+    validate_against_schema
   rescue JSON::ParserError
     @errors << "unparseable JSON"
     return

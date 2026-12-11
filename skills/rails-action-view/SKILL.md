@@ -193,6 +193,7 @@ Never claim a view is safe because it comes from ERB or a helper is safe because
 Primary Rails sources:
 
 - https://guides.rubyonrails.org/action_view_overview.html
+- https://guides.rubyonrails.org/layouts_and_rendering.html
 - https://guides.rubyonrails.org/action_view_helpers.html
 - https://guides.rubyonrails.org/form_helpers.html
 - https://guides.rubyonrails.org/caching_with_rails.html

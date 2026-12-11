@@ -175,7 +175,7 @@ if (!response.ok) {
 
 ## Source foundation
 
-- Rails guides: `api_only.md`, `routing.md`, `action_controller_overview.md`, `serializers.html.erb` (Rails 8 ships `ActiveModel::Serializers::JSON`).
+- Rails guides: `api_app.md` (API-only apps), `routing.md`, `action_controller_overview.md`; serialization via the `ActiveModel::Serializers::JSON` API (api.rubyonrails.org/classes/ActiveModel/Serializers/JSON.html).
 - RFC 9457 (Problem Details for HTTP APIs) — the canonical error envelope.
 - RFC 9110 (HTTP Semantics) — `SameSite`, `credentials: 'include'`, `Vary`.
 - W3C Trace Context (`traceparent` header) — the cross-language correlation ID standard.

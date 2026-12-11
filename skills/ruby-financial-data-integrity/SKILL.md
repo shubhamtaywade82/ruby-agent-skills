@@ -111,7 +111,7 @@ class PostingService
   # One event, one posting: the idempotency key is the business event's identity.
   def post(event)
     ActiveRecord::Base.transaction do
-      JournalEntry.create!(event_id: event.id) # unique index on event_id
+      entry = JournalEntry.create!(event_id: event.id) # unique index on event_id
       JournalPosting.create!(
         entry: entry, account: cash_account(event),
         amount: -event.amount, currency: event.currency
