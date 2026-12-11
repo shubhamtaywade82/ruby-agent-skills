@@ -14,7 +14,7 @@ Financial bugs are quiet: totals drift by cents, balances go negative under conc
 
 Core flow:
 
-```
+```text
 choose exact numeric representation
 -> fix precision and scale at the schema boundary
 -> make every rounding an explicit, named decision

@@ -35,7 +35,7 @@ Rules:
 
 The internal ledger proves internal consistency; only reconciliation proves the numbers match reality (bank, broker, processor, payment provider):
 
-```
+```text
 for each account/period:
   external_total = statement.balance(as_of)
   internal_total  = ledger postings sum(as_of)

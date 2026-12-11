@@ -4,7 +4,7 @@
 
 Model text is untrusted input until it passes a schema. The pipeline every LLM feature needs:
 
-```
+```text
 model text
 -> parse (JSON or constrained format)
 -> schema validation (types, ranges, enums)
@@ -126,7 +126,7 @@ The rules that make this real:
 
 Where this composition matters most: an LLM-assisted feature inside a system that also has hard guarantees (risk gates, permission checks, invariant validation). The rule of composition is absolute — the model sits *before* or *beside* the deterministic checks, never *instead of* them:
 
-```
+```text
 model output --suggests--> draft intent --deterministic gates--> execution
                           (schema, policy, authorization)        (unchanged path)
 ```

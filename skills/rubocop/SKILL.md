@@ -40,7 +40,7 @@ Prefer the repository's installed versions and configuration over generic latest
 
 Use this sequence:
 
-```
+```text
 inspect dependencies
   -> identify actual frameworks/libraries
   -> select only matching plugins

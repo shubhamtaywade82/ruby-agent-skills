@@ -160,7 +160,7 @@ Do not mix the two on the same row. Choose one and document the choice in `AGENT
 
 PostgreSQL detects deadlocks automatically and aborts one transaction with `PG::DeadlockDetected` (`SQLSTATE 40P01`). The aborted transaction sees:
 
-```
+```text
 ERROR:  deadlock detected
 DETAIL:  Process 1234 waits for ShareLock on transaction 5678 held by process 5679.
 Process 5679 waits for ShareLock on transaction 5678 held by process 1234.

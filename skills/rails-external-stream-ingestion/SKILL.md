@@ -14,7 +14,7 @@ A robust feed consumer makes connection ownership, subscription state, buffering
 
 Core flow:
 
-```
+```text
 identify the feed contract
 -> own the connection lifecycle
 -> buffer inbound events with bounds

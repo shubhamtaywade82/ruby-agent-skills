@@ -4,7 +4,7 @@
 
 A ledger is not a `balances` table with a mutation method; it is an append-only journal whose entries obey arithmetic laws, plus derived balances that must equal the sum of their entries:
 
-```
+```text
 Invariant 1 (entry balances):    for each journal entry, sum(credits) == sum(debits)
 Invariant 2 (account identity):  for each account, balance == sum of its postings
 Invariant 3 (conservation):      the sum of all balances equals the sum of specific
