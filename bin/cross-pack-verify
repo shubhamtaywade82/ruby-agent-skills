@@ -33,7 +33,7 @@ module RubyAgentSkills
     module_function
 
     def default_root
-      File.expand_path("../..", __dir__)
+      File.expand_path("..", __dir__)
     end
 
     # Accumulates check failures for the final report.

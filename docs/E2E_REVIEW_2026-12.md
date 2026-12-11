@@ -27,6 +27,7 @@ Status legend: `fixed` — corrected on `fix/e2e-review-2026-12-11`; `open` — 
 | P1-9 | `CLAUDE.md:68` | Cross-pack table lists companion seam as `browser-authentication`; canonical seam is `react-agent-skills/skills/react-rails-integration` (manifest + ROUTING.md agree). | fixed |
 | P1-10 | `bin/install:192` | `TOOL_PATHS` installs `bin/skill-pack-compatibility` without `lib/ruby_agent_skills/skill_pack.rb` — installed checker raises `LoadError`. | fixed |
 | P1-11 | `scripts/build_release_archive.rb` | `SHIPPED_PATHS` ships `bin/skill-pack-compatibility` without `skill_pack.rb` — release archive has the same `LoadError`. | fixed |
+| P1-12 | `bin/cross-pack-verify:35-37` | `default_root` resolved `File.expand_path("../..", __dir__)` — one level above every checkout, so the standalone invocation documented in CLAUDE.md (`ruby bin/cross-pack-verify`) always failed with "manifest not found". Found during clean-tree verification; pre-existing at `8db838a4`. | fixed |
 
 ### P2 — Misleading, outdated, or fragile
 
