@@ -25,7 +25,7 @@ add_index :journal_entries, :event_id, unique: true
 create_table :journal_postings do |t|
   t.references :journal_entry, null: false, foreign_key: true
   t.references :account, null: false, foreign_key: true
-  t.decimal :amount, precision: 20, scale: 8, null: false   # signed: + credit, - debit
+  t.decimal :amount, precision: 20, scale: 8, null: false   # signed: + increases the account's balance, - decreases it
   t.string :currency, null: false, limit: 3
   t.timestamps
 end

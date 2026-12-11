@@ -4,8 +4,9 @@ require "minitest/autorun"
 
 # System tests for the rails-flow-explorer (rfe-mcp) catalogue entry this
 # pack documents: the companion-ecosystem reference entry, the install-scope
-# row, the upstream source, and the read-only tool classification of all
-# twelve rfe_* tools in mcp/permissions.yml. The broader companion
+# row, the upstream source, and the read-only classification of the eleven
+# read tools and the approval-gated filesystem_write refresh tool in
+# mcp/permissions.yml. The broader companion
 # ecosystem surface lives in test/ruby_rails_mcp_companion_ecosystem_
 # system_test.rb; the original seven-server surface lives in
 # test/ruby_rails_mcp_tools_reference_system_test.rb. rfe-mcp gets its own

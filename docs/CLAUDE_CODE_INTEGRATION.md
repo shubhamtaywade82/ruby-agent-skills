@@ -141,7 +141,7 @@ bash bin/install --agent claude
 # 2. Node pack second (its skills don't collide by name with ruby's; all node- prefixed).
 npx skills add shubhamtaywade82/node-agent-skills -a claude-code
 
-# 3. React pack last (resolves the documented agent-workflow + 7 React/TS skill name collisions in ruby's favor per the ruby pack's INSTALLATION.md; react wins).
+# 3. React pack last — the 8 documented ruby↔react name collisions resolve in react's favor (last install wins per docs/INSTALLATION.md).
 npx skills add shubhamtaywade82/react-agent-skills -a claude-code
 ```
 
@@ -186,7 +186,7 @@ Three ways to bring a skill into the agent's context window:
 
 3. **MCP `route_prompt` / `route_cross_pack` tools** — call `route_prompt` with the task description (plus the active file as `file` for language-aware boosting); the server returns the primary + secondary + candidates. For a task that may cross a language boundary, call `route_cross_pack` and load both sides named by the returned `seam` contract. The agent uses the returned `path` field to `@`-reference the resolved skill.
 
-For the ruby pack without its MCP server registered, the agent reads `skill-manifest.yml` and matches `triggers:` against the task description. The ruby pack's `router/ROUTING.md` has a 116-row routing matrix that handles common Rails tasks; the agent should consult it before falling back to trigger matching.
+For the ruby pack without its MCP server registered, the agent reads `skill-manifest.yml` and matches `triggers:` against the task description. The ruby pack's `router/ROUTING.md` has a 118-row routing matrix that handles common Rails tasks; the agent should consult it before falling back to trigger matching.
 
 ## Per-pack quick-start
 
@@ -256,7 +256,7 @@ node bin/cross-pack-verify.mjs --root ~/.claude/skills --companions ~/.claude/sk
 
 ### `bin/cross-pack-verify` reports "stale snapshot"
 
-- The companion snapshot file (`data/cross-pack/<companion>.snapshot.yml`) has a `captured_at` date older than 90 days. Re-capture: `ruby scripts/capture-companion-snapshot.rb --companion <pack>` (ruby pack) or `node scripts/capture-companion-snapshot.mjs --companion <pack>` (node pack). Until recaptured, the verifier still passes but warns.
+- The companion snapshot file (`data/cross-pack/<companion>.snapshot.yml`) has a `captured_at` date older than 90 days. Re-capture by refreshing the snapshot from the companion pack's current `skill-manifest.yml` (update `captured_at` plus the skill/collision lists it pins), then re-run `bin/cross-pack-verify`. Until recaptured, the verifier still passes but warns.
 
 ### Claude Code does not see `AGENTS.md`
 
@@ -268,4 +268,3 @@ node bin/cross-pack-verify.mjs --root ~/.claude/skills --companions ~/.claude/sk
 - `docs/CROSS_PACK_SCHEMA.md` — the unified manifest schema (v3) that both packs use.
 - `docs/INSTALLATION.md` (ruby) / `docs/RUNTIME_INTEGRATION.md` (node) — pack-native install docs.
 - `router/ROUTING.md` — the cross-stack routing matrix.
-- `INTEGRATION_LAYER.md` (top-level, ships alongside this pack's tarball) — how to use this pack alongside the other pack in a Claude Code session.

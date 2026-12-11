@@ -216,7 +216,6 @@ Composed repository skills:
 - `rails-api-integration` skill
 - `rails-active-job` skill
 - `rails-test-engineering` skill
-- `rails-test-engineering` skill
 
 ## Rails Action Text changes
 

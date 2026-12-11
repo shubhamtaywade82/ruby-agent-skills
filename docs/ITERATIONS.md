@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 201 — Inventory Guards, Test-Integrity Hardening and Review-Unit Selection
+> **Current milestone:** Iteration 202 — End-to-end pack review: 66 findings fixed
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -711,3 +711,7 @@ Adds an explicit MCP permission policy and a health/availability preflight for R
 ## Iteration 201 — Inventory Guards, Test-Integrity Hardening and Review-Unit Selection
 
 Corrects inventory claims that had drifted from the repository and makes them machine-checked. README, CLAUDE.md, PUBLISHING and the Rails coverage doc now state 454 implementation patterns, 624 evaluation cases, 123 system/contract tests, 47 routing cases × 3 repetitions = 141 decisions, and 29 Rails evaluations covering 273 cases; `audit_documentation_consistency.rb` computes each stated count from the repository and fails on drift, with the Iteration 46 completeness inventory relabelled a historical snapshot. The Rails benchmark registry declares `execution_model` for each fixture: all 29 are `plain_ruby_model` (Minitest contracts against Ruby seams that boot no Rails, Active Record or database), and `audit_benchmark_quality.rb` rejects a declaration that disagrees with the fixture's files. The Rails verifier's `tests` check now fails a workspace test that removes, edits or reorders an original fixture assertion, closing the path where an agent's own test reported green after weakening the contract; extending the test stays allowed and the end-to-end test shows the previous verifier accepting the weakened case. Only the Rails verifier consumes that check. A deterministic selector, `bin/skill-review-next`, chooses exactly one registered skill per review run, never-reviewed first, then content-changed, then oldest review, using per-skill content digests and a ledger that records only successful reviews; it calls no model and writes no ledger. Remaining items, including the `ci-agent` correction pipeline, Ollama Cloud review, real Rails application fixtures and multi-session campaigns, are recorded in `TODO.md` with their blockers.
+
+## Iteration 202 — End-to-end pack review: 66 findings fixed
+
+Executed the pack's first full end-to-end review and fixed all 66 findings it recorded (12 P1, 19 P2, 35 P3) across skill content and docs, the manifest, router contracts, MCP permission policy, the installer and release pipeline, the eval/benchmark harness, and CI; the review log with per-finding locations is `docs/E2E_REVIEW_2026-12.md`. Cross-pack seam `eval_cases` paths are now validated by `bin/cross-pack-verify`, whose standalone default-root resolution was also corrected (off-by-one found during clean-tree verification), and `reusable-ruby-ci.yml` covers Ruby 3.2, 3.3, and 3.4 after Ruby 3.2.9 was verified green locally. Inventory remains unchanged (104 skills, 454 patterns, 624 evaluation cases, 124 system/contract tests).

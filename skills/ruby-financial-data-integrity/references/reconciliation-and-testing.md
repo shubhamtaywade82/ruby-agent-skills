@@ -13,6 +13,7 @@ class LedgerIntegrityJob < ApplicationJob
                                 .group(:id)
                                 .having("SUM(amount) != 0")
                                 .count
+                                .size
     alert!("unbalanced journal entries", broken_entries) if broken_entries.positive?
 
     Account.find_each do |account|

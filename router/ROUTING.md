@@ -358,7 +358,7 @@ Do not use a pattern simply because it exists. If a direct implementation is cle
       + ruby-api-design
       + pattern:external-api-client
       + pattern:adapter (when provider/legacy transport needs isolation)
-      + ruby-testing/tdd discipline
+      + ruby-tdd-refactoring discipline
 
 ### Rails REST resource
 
@@ -1679,7 +1679,7 @@ When authorization/security changes cross controllers, services, jobs, APIs, Act
 When a task materially changes dependency direction, domain ownership, modularity, data ownership, cross-team boundaries, process/service decomposition, architecture migration, or system-wide tradeoffs:
   -> rails-staff-principal-architecture
   -> rails-architecture for ordinary cross-layer Rails structure
-  -> rails-domain-modeling for domain ownership and invariants
+  -> rails-data-modeling for domain ownership and invariants
   -> rails-cross-boundary-authorization-security for security composition
   -> rails-engines-railties-engineering for Engine/plugin boundaries
   -> rails-distributed-systems for process and consistency boundaries
