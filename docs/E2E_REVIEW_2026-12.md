@@ -48,7 +48,7 @@ Status legend: `fixed` — corrected on `fix/e2e-review-2026-12-11`; `open` — 
 | P2-13 | `.github/workflows/skill-review.yml:37` | `actions/cache@v4` floating tag — the only unpinned action left; repo policy is SHA pinning. | fixed |
 | P2-14 | `router/ROUTING.md:1682` | `rails-domain-modeling` is not a registered skill (registered: `rails-data-modeling`, `ruby-domain-modeling`). | fixed |
 | P2-15 | `mcp/permissions.yml` + `lib/ruby_agent_skills/mcp_preflight/policy.rb` | `capability_aliases` never resolved by `Policy`; `playwright.navigate` (`browser_automation`) is denied under every profile, including the `browser_automation` profile whose allow-list is the alias's own expansion — opposite of the documented family-grouping intent. | fixed |
-| P2-16 | `lib/ruby_agent_skills/skill_review.rb`, `bin/cross-pack-verify` | `to_set`/`Set` used without `require "set"` (all sibling call sites require it). | fixed |
+| P2-16 | `lib/ruby_agent_skills/skill_review.rb`, `bin/cross-pack-verify` | `to_set`/`Set` used without `require "set"` (all sibling call sites require it). Functionally a false positive — `Set` is autoloaded since MRI 3.2; the requires added here were removed again by the CI-1 fix (see CI verification). | fixed |
 | P2-17 | `scripts/agent_dispatch.rb:152` | `Open3.capture3` has no per-attempt wall-clock timeout; a hung agent blocks past the documented 15-minute bound until the workflow kills the job. | fixed |
 | P2-18 | `lib/ruby_agent_skills/eval_runner.rb:219-221` | Sequential blocking `out.read`/`err.read` can deadlock on a chatty child; drain concurrently as `change_verifier.rb` does. | fixed |
 | P2-19 | `lib/ruby_agent_skills/framework_drift_audit.rb` | `fetch("match")`/`fetch("entries")` raise `KeyError` on malformed registry entries — the audit crashes instead of reporting the collected error. | fixed |
@@ -96,3 +96,12 @@ Status legend: `fixed` — corrected on `fix/e2e-review-2026-12-11`; `open` — 
 ## Pluggability check (agentic-sdlc-kit / rails-flow-explorer)
 
 Verified pack-side integration surface: `rfe-mcp` catalogued in `skills/agent-workflow/references/ruby-rails-mcp-tools.md`; all twelve `rfe_*` tools classified in `mcp/permissions.yml` (eleven read-only, `rfe_refresh_graph` approval-gated, mirroring the kit's `code_index.refresh` gate); guarded by `test/rails_flow_explorer_rfe_mcp_system_test.rb`; cross-pack v3 seam contracts (`rails-node-integration`, `rails-react-integration`) declared with symmetric companion sides. Fixes P2-15 and P1-8/P1-9 keep this surface coherent.
+
+## CI verification (2026-12-11)
+
+The first CI run on the branch exercised the full advertised matrix for the first time (P3-34 added Ruby 3.2/3.4 alongside 3.3). Security, governance, cross-pack smoke, and reviewer workflows passed; the validate workflow failed on two branch-only issues, both fixed:
+
+| ID | Leg | Symptom | Root cause | Resolution |
+|---|---|---|---|---|
+| CI-1 | Ruby 3.3/3.4 | `Lint/RedundantRequireStatement` on the two `require "set"` lines added while fixing P2-16 | `Set` is autoloaded since MRI 3.2, so those requires are redundant on the supported floor; the pre-existing baseline sites stay excluded in `.rubocop_todo.yml` | Removed the two added requires (`lib/ruby_agent_skills/skill_review.rb`, `bin/cross-pack-verify`) |
+| CI-2 | Ruby 3.2 | `bundle install` exit 5 before any lint step: `parallel-2.2.0 requires ruby version >= 3.3` | transitive `parallel (>= 1.10)` dependency of rubocop released 2.2.0 with a 3.3 floor after the lockfile was frozen; only surfaced once CI actually covered the advertised 3.2 floor | Gemfile caps `parallel < 2.2`; lockfile re-pinned to parallel 1.28.0 (sha256 verified against rubygems.org); all other locked gems scanned compatible with 3.2.11 |
