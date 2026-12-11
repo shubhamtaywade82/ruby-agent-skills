@@ -33,7 +33,7 @@ change scope -> risk classification -> reproducible artifact -> pre-release veri
 - coordinating application, migration, worker, and infrastructure compatibility during release;
 - diagnosing failures introduced by a recent deployment.
 
-Do not activate merely because a Rails application must be deployed once. Use rails-release-engineering for straightforward deployment mechanics unless the change has a release-management concern.
+Do not activate merely because a Rails application must be deployed once. Use rails-production-runtime and rails-database-engineering for straightforward deployment mechanics; activate this skill when the change carries release-management concerns — gates, promotion, progressive exposure, rollback strategy, or release evidence.
 
 ## Repository inspection
 Inspect:

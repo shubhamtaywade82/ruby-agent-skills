@@ -1,4 +1,4 @@
-## Current work — Iteration 187
+## Current work — Iteration 201
 
 - [x] Iteration 184 landed: the `event-driven-messaging` campaign merged as PR #102 (four fixtures, controls green through the real verifier, main CI green on the merge commit).
 - [x] Iteration 185 landed: the `distributed-systems` and `reliability` campaigns merged as PR #103 (seven fixtures, controls green through the real verifiers, main CI green on the merge commit).
@@ -83,7 +83,7 @@ Source: the Rails AI evaluation review and the ci-agent continuous-maintenance p
 
 ### Done on branch
 
-- [x] Correct stale inventory counts in README (450 patterns and 557 cases), CLAUDE.md (120 system tests), PUBLISHING (446 patterns, 33 × 3 routing decisions), and the Rails coverage doc (28 evaluations, 268 cases). Current values: 454 patterns, 624 cases, 123 system/contract tests, 47 × 3 = 141 routing decisions, 29 Rails evaluations and 273 cases. `audit_documentation_consistency.rb` now computes these claims and fails on drift.
+- [x] Correct stale inventory counts in README (450 patterns and 557 cases), CLAUDE.md (120 system tests), PUBLISHING (446 patterns, 33 × 3 routing decisions), and the Rails coverage doc (28 evaluations, 268 cases). Current values: 454 patterns, 624 cases, 124 system/contract tests, 47 × 3 = 141 routing decisions, 29 Rails evaluations and 273 cases. `audit_documentation_consistency.rb` now computes these claims and fails on drift.
 - [x] Declare `execution_model` for the 29 Rails fixtures (all `plain_ruby_model`) and enforce it in `audit_benchmark_quality.rb`. The Rails coverage doc states that these fixtures do not boot Rails, Active Record, Active Support or a database.
 - [x] Make the Rails verifier's `tests` check fail when an agent-editable fixture test removes, edits or reorders an original assertion. Verified by a regression test: the previous verifier passed a weakened workspace test. Scope: Rails verifier only.
 - [x] RA-001: deterministic review-unit selector, `bin/skill-review-next`. It selects exactly one registered skill per run and never calls a model. Limit: it reads the manifest and skill directories, and it does not run in CI.
@@ -112,7 +112,7 @@ Source: the Rails AI evaluation review and the ci-agent continuous-maintenance p
 - [ ] RA-004 (workflows): `skill-review.yml` and `skill-autofix.yml`. Blocked on CA-002, a pinned action commit SHA, and a short-lived GitHub App token. Do not use a personal access token.
 - [ ] RA-005: paired multi-model review and correction evaluation, recording model tag, prompt version, tokens, latency, and accepted findings. Blocked: Ollama Cloud credentials, and the decision below.
 - [ ] Deterministic finding classifier (eligibility by category, confidence, and file scope). Blocked on the CA-002 finding schema.
-- [x] RFE and agentic-sdlc-kit integration, pack side: `rfe-mcp` (rails-flow-explorer) is catalogued in skills/agent-workflow/references/ruby-rails-mcp-tools.md (introspection alternatives, install-scope table, upstream source), all twelve `rfe_*` tools are classified read-only in mcp/permissions.yml, and ruby_rails_mcp_companion_ecosystem_system_test.rb guards the entry. Verified the kit side too: agentic-sdlc-kit's registry and packages/core/src/stacks/skills-pack.ts stage mappings reference only skills that exist in this pack.
+- [x] RFE and agentic-sdlc-kit integration, pack side: `rfe-mcp` (rails-flow-explorer) is catalogued in skills/agent-workflow/references/ruby-rails-mcp-tools.md (introspection alternatives, install-scope table, upstream source), eleven `rfe_*` tools are classified read-only in mcp/permissions.yml and `rfe_refresh_graph` is classified `filesystem_write` (approval-gated), mirroring agentic-sdlc-kit's code_index.refresh gate, and ruby_rails_mcp_companion_ecosystem_system_test.rb guards the entry. Verified the kit side too: agentic-sdlc-kit's registry and packages/core/src/stacks/skills-pack.ts stage mappings reference only skills that exist in this pack.
 - [ ] agent-memory-kit integration. Still open; outside this repository.
 
 ### Decisions needed from the owner
