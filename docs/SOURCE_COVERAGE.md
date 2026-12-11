@@ -398,7 +398,7 @@ Operational artifacts:
 
 Primary references:
 - https://guides.rubyonrails.org/caching_with_rails.html
-- https://guides.rubyonrails.org/performance_testing.html
+- https://guides.rubyonrails.org/testing.html
 - https://ruby-doc.org/
 - https://github.com/tmm1/stackprof
 - https://github.com/ruby-prof/ruby-prof

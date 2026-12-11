@@ -150,7 +150,7 @@ When using Active Job + Sidekiq, the `ActiveJob::QueueAdapters::SidekiqAdapter::
 
 ## Sidekiq Cron vs Solid Queue recurring tasks
 
-`sidekiq-cron` and Sidekiq Enterprise's `sidekiq-ent-cron` schedule jobs on a cron expression. Solid Queue (Rails 8 default) provides `recurring` blocks in `config/solid_queue.yml`. They are not interchangeable.
+`sidekiq-cron` and Sidekiq Enterprise's `sidekiq-ent-cron` schedule jobs on a cron expression. Solid Queue (Rails 8 default) declares recurring tasks in `config/recurring.yml` (Solid Queue 1.0+; the pre-1.0 single-file `config/solid_queue.yml` layout is gone). They are not interchangeable.
 
 `sidekiq-cron`:
 
@@ -174,18 +174,16 @@ schedule.each { |name, config| Sidekiq::Cron::Job.create(name:, cron: config["cr
 Solid Queue:
 
 ```yaml
-# config/solid_queue.yml"
+# config/recurring.yml (Solid Queue 1.0+, Rails 8 default queue backend)
 production:
-  dispatchers:
-    - recurring_tasks:
-        daily_account_rebuild:
-          class: "RebuildAccountJob"
-          schedule: every day at 2:00am
-          args: [{ mode: :full }]
-          queue: low
+  daily_account_rebuild:
+    class: "RebuildAccountJob"
+    schedule: every day at 2:00am
+    args: [{ mode: :full }]
+    queue: low
 ```
 
-When migrating `sidekiq-cron` → Solid Queue recurring, translate `cron: "0 2 * * *"` → `schedule: every day at 2:00am`. Both expressions are deterministic; verify with a dry-run before relying on the schedule.
+When migrating `sidekiq-cron` → Solid Queue recurring, translate `cron: "0 2 * * *"` → `schedule: 0 2 * * *` or the equivalent natural-language form (`schedule: every day at 2:00am`): Solid Queue parses schedules with Fugit, which accepts both cron expressions and natural language. Both forms are deterministic; verify with a dry-run before relying on the schedule.
 
 ## Sidekiq sharding
 
@@ -232,10 +230,10 @@ Never run Sidekiq against production Redis without a maintenance window when cha
 ## Source foundation
 
 - Sidekiq 7 wiki: https://github.com/sidekiq/sidekiq/wiki
-- Sidekiq 6 → 7 migration: https://github.com/sidekiq/sidekiq/blob/main/7.0-Upgrade.md
+- Sidekiq 6 → 7 migration: https://github.com/sidekiq/sidekiq/blob/main/docs/7.0-Upgrade.md
 - `redis-client` gem: https://github.com/redis-rb/redis-client
-- Sidekiq Enterprise (cron, unique jobs, batches): https://github.com/sidekiq/sidekiq-ent
-- `sidekiq-cron` (community): https://github.com/ondrejbartik/sidekiq-cron
+- Sidekiq Enterprise (cron, unique jobs, batches): https://sidekiq.org/products/enterprise
+- `sidekiq-cron` (community): https://github.com/sidekiq-cron/sidekiq-cron
 - Active Job's Sidekiq adapter: `ActiveJob::QueueAdapters::SidekiqAdapter` in the Rails source
 
 The Sidekiq operational surface is the adapter's own; Active Job is the routing destination.

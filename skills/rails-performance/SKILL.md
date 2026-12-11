@@ -228,7 +228,7 @@ Never claim "scales better", "faster", "lower memory", or "higher throughput" wi
 Primary Rails guidance:
 - https://guides.rubyonrails.org/caching_with_rails.html
 - https://guides.rubyonrails.org/active_record_querying.html
-- https://guides.rubyonrails.org/performance_testing.html
+- https://guides.rubyonrails.org/testing.html
 
 Repository-specific foundations:
 - `ruby-performance` skill
