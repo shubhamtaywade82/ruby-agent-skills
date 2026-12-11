@@ -145,7 +145,7 @@ class Patient < ApplicationRecord
 end
 
 # inverse_of keeps both in-memory sides coherent:
-#   clinic.appointments.build(patient: patient).patient.clinic == clinic  # => true
+#   clinic.appointments.build(patient: patient).clinic == clinic  # => true
 ```
 
 ## Agent review checklist

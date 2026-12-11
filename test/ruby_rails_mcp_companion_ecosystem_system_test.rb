@@ -131,9 +131,12 @@ class RubyRailsMcpCompanionEcosystemSystemTest < Minitest::Test
        rfe_get_capabilities rfe_health].each do |tool|
       assert_includes policy, tool
     end
-    # All twelve rfe_* tools are read-only surface: source reads map to
-    # source_read, everything else to metadata_read.
+    # All twelve rfe_* tools are classified: graph/symbol/search/impact reads
+    # map to metadata_read, source reads to source_read, and the one mutating
+    # tool (cache refresh) to filesystem_write so it stays approval-gated,
+    # mirroring agentic-sdlc-kit's code_index.refresh gate.
     assert_includes policy, "rfe_get_source: source_read"
+    assert_includes policy, "rfe_refresh_graph: filesystem_write"
   end
 
   def test_permissions_policy_extends_isolated_capabilities

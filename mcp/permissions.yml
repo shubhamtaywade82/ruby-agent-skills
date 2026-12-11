@@ -136,12 +136,15 @@ profiles:
 # object. Add exact tool names after reviewing the server's live tools/list.
 # Unknown or newly-added tools remain denied until explicitly classified.
 servers:
-# Read-only Rails code-intelligence (rails-flow-explorer, rfe-mcp). Every tool
-# is a read against the FeatureGraph snapshot, the registered repository's
-# source, or the server's own SQLite cache; none execute Ruby, shell, or
-# migrations. rfe_refresh_graph writes only the RFE cache (never repository
-# files) and re-reads Git state, so it stays metadata_read; rfe_get_source
-# reads a bounded, secret-checked source range (fs.realpath-contained).
+# Read-only Rails code-intelligence (rails-flow-explorer, rfe-mcp). Graph,
+# symbol, search, impact, path, explain, capabilities, health, and repository
+# listing are reads against the FeatureGraph snapshot. rfe_get_source reads a
+# bounded, secret-checked source range (fs.realpath-contained, secret/binary/
+# oversized files blocked). rfe_refresh_graph is the one mutating tool: it
+# re-reads Git state, re-runs rails-ai-context, and rewrites the RFE SQLite
+# cache (never repository files), so it is classified filesystem_write —
+# denied under inspect, approval-required under test/maintenance, mirroring
+# agentic-sdlc-kit's code_index.refresh gate.
   rails-flow-explorer:
     tools:
       rfe_list_repositories: metadata_read
@@ -153,7 +156,7 @@ servers:
       rfe_impact_analysis: metadata_read
       rfe_explain_edge: metadata_read
       rfe_get_changed_impact: metadata_read
-      rfe_refresh_graph: metadata_read
+      rfe_refresh_graph: filesystem_write
       rfe_get_capabilities: metadata_read
       rfe_health: metadata_read
 
