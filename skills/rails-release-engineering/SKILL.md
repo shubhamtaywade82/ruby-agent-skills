@@ -48,9 +48,13 @@ Inspect:
 9. readiness/health/SLI signals and alerting;
 10. rollback and roll-forward procedures;
 11. audit/change records and approval requirements;
-12. incident/runbook conventions for failed releases.
+12. incident/runbook conventions for failed releases;
+13. Ruby/Rails versions;
+14. database, asset pipeline, and storage configuration;
+15. external services;
+16. logging/error reporting.
 
-Do not invent a second release mechanism, artifact identity, environment taxonomy, or rollback process when the repository already has one.
+Do not invent a second release mechanism, artifact identity, environment taxonomy, or rollback process when the repository already has one. Do not assume a platform from the Rails version.
 
 ## Change risk classification
 Classify the release before choosing gates.
@@ -252,6 +256,7 @@ puts "all release gates passed"
 ```
 
 ## Agent review checklist
+- [ ] platform/process model identified
 - [ ] change risk classified
 - [ ] artifact identity/provenance established
 - [ ] pre-release verification covers the touched contracts
@@ -294,27 +299,7 @@ Never claim a release is safe merely because CI passed. CI proves only the check
 
 ## Deployment preparation and production configuration
 
-_Merged from the retired `rails-release-engineering` skill._
-
-### Repository inspection
-
-Identify the actual deployment model:
-
-- hosting/platform
-- Ruby/Rails versions
-- Gemfile/Gemfile.lock
-- buildpack/container/Dockerfile
-- CI/CD workflows
-- database
-- asset pipeline
-- environment variables
-- storage
-- background jobs
-- external services
-- health checks
-- logging/error reporting
-
-Do not assume a platform from the Rails version.
+_Merged from the retired `rails-deployment` skill._
 
 ### Configuration
 
@@ -409,18 +394,6 @@ proxy:
   healthcheck:
     path: /up
 ```
-
-### Agent review checklist
-
-- [ ] platform/process model identified
-- [ ] secrets protected
-- [ ] migrations reviewed for production safety
-- [ ] build verified
-- [ ] boot verified
-- [ ] database verified
-- [ ] health checks verified
-- [ ] rollback path understood
-- [ ] actual deployment evidence observed
 
 ### Verification
 
