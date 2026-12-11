@@ -23,7 +23,6 @@
 require "yaml"
 require "optparse"
 require "date"
-require "set"
 
 module RubyAgentSkills
   module CrossPackVerify
