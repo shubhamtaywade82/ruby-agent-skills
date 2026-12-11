@@ -2298,4 +2298,4 @@ cross_pack:
       companion_pack: react-agent-skills
       companion_side: react-agent-skills/skills/react-rails-integration
       routing_doc: router/ROUTING.md#rails-and-react-cross-stack-routing
-      eval_cases: evals/rails-react-integration/rails-react-seam.yml
+      eval_cases: evals/rails-react-integration/rails-react-integration-contract.yml
