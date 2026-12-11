@@ -33,6 +33,13 @@ class RubyRailsMcpCompanionEcosystemSystemTest < Minitest::Test
     %w[rails-ai-context rails-ai-bridge active_mcp rails-ai-agents].each do |name|
       assert_includes guide, name
     end
+    assert_includes guide, "rails-flow-explorer (`rfe-mcp`)"
+  end
+
+  def test_reference_documents_rails_flow_explorer_read_only_contract
+    assert_includes guide, "Twelve `rfe_*` tools"
+    assert_includes guide, "rfe-mcp --check"
+    assert_includes guide, "static call paths are never labelled as runtime traces"
   end
 
   def test_reference_catalogues_runtime_interaction_alternatives
@@ -109,9 +116,24 @@ class RubyRailsMcpCompanionEcosystemSystemTest < Minitest::Test
     policy = source("mcp/permissions.yml")
 
     %w[postgres-mcp-pro devdb ruby-postgres-mcp-server playwright
-       web-dev-mcp-gateway github sentry context7 sequential-thinking].each do |server|
+       web-dev-mcp-gateway github sentry context7 sequential-thinking
+       rails-flow-explorer].each do |server|
       assert_includes policy, server
     end
+  end
+
+  def test_permissions_policy_classifies_every_rails_flow_explorer_tool
+    policy = source("mcp/permissions.yml")
+
+    %w[rfe_list_repositories rfe_search_feature rfe_get_feature_graph
+       rfe_get_symbol rfe_get_source rfe_find_path rfe_impact_analysis
+       rfe_explain_edge rfe_get_changed_impact rfe_refresh_graph
+       rfe_get_capabilities rfe_health].each do |tool|
+      assert_includes policy, tool
+    end
+    # All twelve rfe_* tools are read-only surface: source reads map to
+    # source_read, everything else to metadata_read.
+    assert_includes policy, "rfe_get_source: source_read"
   end
 
   def test_permissions_policy_extends_isolated_capabilities

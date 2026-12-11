@@ -112,7 +112,8 @@ Source: the Rails AI evaluation review and the ci-agent continuous-maintenance p
 - [ ] RA-004 (workflows): `skill-review.yml` and `skill-autofix.yml`. Blocked on CA-002, a pinned action commit SHA, and a short-lived GitHub App token. Do not use a personal access token.
 - [ ] RA-005: paired multi-model review and correction evaluation, recording model tag, prompt version, tokens, latency, and accepted findings. Blocked: Ollama Cloud credentials, and the decision below.
 - [ ] Deterministic finding classifier (eligibility by category, confidence, and file scope). Blocked on the CA-002 finding schema.
-- [ ] RFE, agentic-sdlc-kit, and agent-memory-kit integration. These are outside this repository and not accessible from this session.
+- [x] RFE and agentic-sdlc-kit integration, pack side: `rfe-mcp` (rails-flow-explorer) is catalogued in skills/agent-workflow/references/ruby-rails-mcp-tools.md (introspection alternatives, install-scope table, upstream source), all twelve `rfe_*` tools are classified read-only in mcp/permissions.yml, and ruby_rails_mcp_companion_ecosystem_system_test.rb guards the entry. Verified the kit side too: agentic-sdlc-kit's registry and packages/core/src/stacks/skills-pack.ts stage mappings reference only skills that exist in this pack.
+- [ ] agent-memory-kit integration. Still open; outside this repository.
 
 ### Decisions needed from the owner
 
