@@ -24,6 +24,17 @@ defaults:
 # external-context profiles. The base capabilities above remain the canonical
 # vocabulary; aliases group them so a single profile decision can cover a
 # family of tools (Postgres MCP Pro, Playwright MCP, GitHub MCP, Context7).
+#
+# Read-side aliases that no profile references directly (database_admin,
+# browser_automation, version_control, external_context) are expanded by
+# Policy to their member capabilities and evaluated conjunctively,
+# fail-closed: any denied member denies the tool, any approval-required
+# member requires approval, and only when every member is allowed is the
+# tool allowed (reported under the alias name). The *_write and _fetch
+# aliases ARE referenced directly by profiles (database_admin_write,
+# browser_automation_write, version_control_write, external_context_fetch)
+# and keep opaque single-capability behavior, e.g.
+# postgres-mcp-pro.execute_sql stays approval_required under database_admin.
 capability_aliases:
   database_admin:
     - schema_read
