@@ -18,11 +18,14 @@ module RubyAgentSkills
     end
 
     def entries
-      @data.fetch("entries")
+      value = (@data || {}).fetch("entries", {})
+      value.is_a?(Hash) ? value : {}
     end
 
     def roots
-      @data.fetch("policy").fetch("scan_roots")
+      policy = (@data || {}).fetch("policy", {})
+      roots = policy.is_a?(Hash) ? policy.fetch("scan_roots", []) : []
+      roots.is_a?(Array) ? roots : []
     end
 
     def validation_errors
@@ -49,7 +52,10 @@ module RubyAgentSkills
     end
 
     def validate_match(id, entry)
-      match = entry.fetch("match")
+      # Tolerant reads: a missing/typed match or example was already reported
+      # as a "missing <field>" validation error above; the audit must still
+      # complete and report it instead of raising KeyError here.
+      match = entry["match"].to_s
       if match.bytes.any? { |byte| byte <= 31 || byte == 127 }
         return [
           "entry #{id} match contains control characters; quote regexes with YAML single quotes"
@@ -58,7 +64,7 @@ module RubyAgentSkills
 
       # A regex that cannot match its own example detects nothing; this guards
       # against over-escaping (e.g. '\\b' inside YAML single quotes).
-      return [] if Regexp.new(match).match?(entry.fetch("example", "").to_s)
+      return [] if Regexp.new(match).match?(entry["example"].to_s)
 
       ["entry #{id} match does not match its example"]
     rescue RegexpError => e
@@ -136,14 +142,27 @@ module RubyAgentSkills
     def scan_block(path, start_line, lines)
       @entries.flat_map do |id, entry|
         next [] if suppressed?(id, lines)
+        # Entries that fail validation (non-mapping, missing or invalid match)
+        # are already reported by the registry; scanning must not crash.
+        next [] unless entry.is_a?(Hash)
 
-        matcher = Regexp.new(entry.fetch("match"))
+        matcher = regexp_for(entry["match"].to_s)
+        next [] unless matcher
+
         lines.each_with_index.filter_map do |line, offset|
           next unless matcher.match?(line)
 
           finding(path, start_line + offset, id, entry)
         end
       end
+    end
+
+    def regexp_for(source)
+      return nil if source.empty?
+
+      Regexp.new(source)
+    rescue RegexpError
+      nil
     end
 
     def suppressed?(id, lines)
@@ -153,14 +172,21 @@ module RubyAgentSkills
     end
 
     def finding(path, line, id, entry)
+      framework = entry["framework"].to_s
       format(
         FINDING_FORMAT.join,
         relative: path.delete_prefix("#{@root}/"),
         line: line,
         id: id,
-        framework: FRAMEWORK_LABELS.fetch(entry.fetch("framework"), entry.fetch("framework")),
-        **entry.slice("status", "version", "symbol", "replacement").transform_keys(&:to_sym)
+        framework: FRAMEWORK_LABELS.fetch(framework, framework),
+        **finding_fields(entry)
       )
+    end
+
+    # Tolerant read: a malformed entry missing a finding field was already
+    # reported by validation; the scan must render the finding anyway.
+    def finding_fields(entry)
+      %w[status version symbol replacement].to_h { |key| [key.to_sym, entry[key].to_s] }
     end
   end
 
