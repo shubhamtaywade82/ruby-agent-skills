@@ -2211,8 +2211,6 @@ evaluations:
     schema: docs/EVAL_SCHEMA.md
     paths:
       - evals/design-patterns/poro-extraction.yml
-      - evals/design-patterns/service-object-over-engineering.yml
-      - evals/design-patterns/defensive-fallback-is-defect-candidate.yml
       - evals/design-patterns/service-object-selection.yml
       - evals/design-patterns/command-object.yml
       - evals/design-patterns/strategy-selection.yml
@@ -2260,6 +2258,8 @@ evaluations:
       - evals/stack-minimality/stack-minimality-migration-safety.yml
       - evals/stack-minimality/stack-minimality-service-boundary.yml
       - evals/stack-minimality/stack-minimality-derived-state.yml
+      - evals/stack-minimality/service-object-over-engineering.yml
+      - evals/stack-minimality/defensive-fallback-is-defect-candidate.yml
     checks:
       - functional
       - tests
