@@ -51,14 +51,10 @@ if missing_top_level.any?
 end
 
 api_version = manifest.fetch("api_version")
-if api_version != 1
-  errors << "api_version must be the integer 1, got #{api_version.inspect}"
-end
+errors << "api_version must be the integer 1, got #{api_version.inspect}" if api_version != 1
 
 kind = manifest.fetch("kind")
-if kind != "technology-pack"
-  errors << "kind must be technology-pack, got #{kind.inspect}"
-end
+errors << "kind must be technology-pack, got #{kind.inspect}" if kind != "technology-pack"
 
 id = manifest.fetch("id").to_s
 unless id.match?(/\A[a-z][a-z0-9-]*\z/)
@@ -66,25 +62,17 @@ unless id.match?(/\A[a-z][a-z0-9-]*\z/)
 end
 
 display = manifest.fetch("display").to_s
-if display.empty?
-  errors << "display must be a non-empty string"
-end
+errors << "display must be a non-empty string" if display.empty?
 
 language = manifest.fetch("language")
-if language != "ruby"
-  errors << "language must be ruby, got #{language.inspect}"
-end
+errors << "language must be ruby, got #{language.inspect}" if language != "ruby"
 
 runtimes = manifest.fetch("runtimes")
 allowed_runtimes = %w[ruby rails]
 unknown_runtimes = runtimes.keys - allowed_runtimes
 missing_runtimes = allowed_runtimes - runtimes.keys
-if unknown_runtimes.any?
-  errors << "runtimes declares unknown keys: #{unknown_runtimes.join(', ')}"
-end
-if missing_runtimes.any?
-  errors << "runtimes is missing keys: #{missing_runtimes.join(', ')}"
-end
+errors << "runtimes declares unknown keys: #{unknown_runtimes.join(', ')}" if unknown_runtimes.any?
+errors << "runtimes is missing keys: #{missing_runtimes.join(', ')}" if missing_runtimes.any?
 runtimes.each do |runtime, constraint|
   unless constraint.to_s.match?(/\A>=\s*\d+\.\d+(\.\d+)*\z/)
     errors << "runtimes #{runtime} constraint must look like '>= X.Y', got #{constraint.inspect}"
@@ -97,9 +85,7 @@ if unknown_detection.any?
   errors << "detection declares unknown keys: #{unknown_detection.join(', ')}"
 end
 markers = Array(detection.fetch("markers"))
-if markers.empty?
-  errors << "detection.markers must list at least one repository marker"
-end
+errors << "detection.markers must list at least one repository marker" if markers.empty?
 markers.each do |marker|
   unknown_marker_keys = marker.keys - %w[path contains]
   if unknown_marker_keys.any?
@@ -116,9 +102,7 @@ end
 
 profile = manifest.fetch("profile")
 unknown_profile = profile.keys - %w[conventions defaults]
-if unknown_profile.any?
-  errors << "profile declares unknown keys: #{unknown_profile.join(', ')}"
-end
+errors << "profile declares unknown keys: #{unknown_profile.join(', ')}" if unknown_profile.any?
 conventions = Array(profile.fetch("conventions"))
 if conventions.empty? || conventions.any? { |entry| entry.to_s.strip.empty? }
   errors << "profile.conventions must list at least one non-empty convention"
@@ -135,9 +119,7 @@ end
 end
 
 commands = manifest.fetch("commands")
-if commands.empty?
-  errors << "commands must register at least one command"
-end
+errors << "commands must register at least one command" if commands.empty?
 command_ids = commands.map { |entry| entry.fetch("id") }
 duplicated_command_ids = command_ids.tally.select { |_id, count| count > 1 }.keys
 if duplicated_command_ids.any?
@@ -156,15 +138,13 @@ commands.each do |command|
   if command.fetch("runs_in") != "consumer-project"
     errors << "command #{command_id} runs_in must be consumer-project"
   end
-  if command.fetch("purpose").to_s.empty?
+  if command.fetch("purpose").to_s.empty()
     errors << "command #{command_id} purpose must be a non-empty string"
   end
 end
 
 rules = manifest.fetch("rules")
-if rules.empty?
-  errors << "rules must reference at least one rule document"
-end
+errors << "rules must reference at least one rule document" if rules.empty?
 rules.each do |rule|
   rule_path = rule.to_s
   if rule_path.empty? || !File.file?(File.join(root, rule_path))
@@ -174,27 +154,21 @@ end
 
 skills = manifest.fetch("skills")
 unknown_skills = skills.keys - %w[manifest mcp]
-if unknown_skills.any?
-  errors << "skills declares unknown keys: #{unknown_skills.join(', ')}"
-end
+errors << "skills declares unknown keys: #{unknown_skills.join(', ')}" if unknown_skills.any?
 skills_manifest = skills.fetch("manifest")
 if skills_manifest != "skill-manifest.yml" || !File.file?(File.join(root, skills_manifest))
   errors << "skills.manifest must point at the single source of truth skill-manifest.yml"
 end
 mcp = skills.fetch("mcp")
 unknown_mcp = mcp.keys - %w[server tools]
-if unknown_mcp.any?
-  errors << "skills.mcp declares unknown keys: #{unknown_mcp.join(', ')}"
-end
+errors << "skills.mcp declares unknown keys: #{unknown_mcp.join(', ')}" if unknown_mcp.any?
 mcp_server = mcp.fetch("server").to_s
 if mcp_server.empty? || !File.file?(File.join(root, mcp_server))
   errors << "skills.mcp server must exist in this repository: #{mcp_server.inspect}"
 end
 mcp_tools = Array(mcp.fetch("tools"))
 expected_mcp_tools = %w[list_skills get_skill route_prompt list_companions route_cross_pack]
-if mcp_tools.uniq.length != mcp_tools.length
-  errors << "skills.mcp tools must be unique"
-end
+errors << "skills.mcp tools must be unique" if mcp_tools.uniq.length != mcp_tools.length
 if mcp_tools.sort != expected_mcp_tools.sort
   errors << "skills.mcp tools must mirror the MCP server surface: #{mcp_tools.inspect}"
 end
@@ -205,25 +179,20 @@ if unknown_verification.any?
   errors << "verification declares unknown keys: #{unknown_verification.join(', ')}"
 end
 checks = Array(verification.fetch("checks"))
-if checks.empty?
-  errors << "verification.checks must register at least one check"
-end
+errors << "verification.checks must register at least one check" if checks.empty?
 check_ids = checks.map { |entry| entry.fetch("id") }
-if check_ids.uniq.length != check_ids.length
-  errors << "verification check ids must be unique"
-end
+errors << "verification check ids must be unique" if check_ids.uniq.length != check_ids.length
+allowed_strict_values = [true, false, nil].freeze
 checks.each do |check|
   check_id = check.fetch("id")
   unknown_check_keys = check.keys - %w[id exec strict purpose]
-  if unknown_check_keys.any?
-    errors << "verification check #{check_id} declares unknown keys"
-  end
+  errors << "verification check #{check_id} declares unknown keys" if unknown_check_keys.any?
   check_exec = check.fetch("exec").to_s
   if check_exec.empty? || !File.file?(File.join(root, check_exec))
     errors << "verification check #{check_id} exec must exist: #{check_exec.inspect}"
   end
   strict = check["strict"]
-  unless [true, false, nil].include?(strict)
+  unless allowed_strict_values.include?(strict)
     errors << "verification check #{check_id} strict must be a boolean"
   end
 end
@@ -236,12 +205,8 @@ end
 
 sdk = manifest.fetch("compatibility").fetch("sdk")
 unknown_sdk = sdk.keys - %w[name version]
-if unknown_sdk.any?
-  errors << "compatibility.sdk declares unknown keys: #{unknown_sdk.join(', ')}"
-end
-if sdk.fetch("name").to_s.empty?
-  errors << "compatibility.sdk name must be a non-empty string"
-end
+errors << "compatibility.sdk declares unknown keys: #{unknown_sdk.join(', ')}" if unknown_sdk.any?
+errors << "compatibility.sdk name must be a non-empty string" if sdk.fetch("name").to_s.empty?
 unless sdk.fetch("version").to_s.match?(/\A>=\s*\d+(\.\d+)*\z/)
   errors << "compatibility.sdk version must look like '>= X.Y', got #{sdk.fetch('version').inspect}"
 end

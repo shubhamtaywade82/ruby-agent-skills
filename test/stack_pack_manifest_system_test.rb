@@ -72,6 +72,7 @@ class StackPackManifestContractTest < Minitest::Test
     assert_equal 3, markers.length
     markers.each do |marker|
       path = marker.fetch("path")
+
       refute path.start_with?("/"), "marker path must be relative: #{path}"
       next unless marker.key?("contains")
 
@@ -85,6 +86,7 @@ class StackPackManifestContractTest < Minitest::Test
     assert_equal %w[runtime-profile verify-change].sort, command_ids.sort
     @manifest.fetch("commands").each do |command|
       exec = command.fetch("exec")
+
       assert File.file?(repo_file(exec)), "command exec missing: #{exec}"
       assert_equal "consumer-project", command.fetch("runs_in")
     end
@@ -103,7 +105,7 @@ class StackPackManifestContractTest < Minitest::Test
     assert File.file?(repo_file("skill-manifest.yml"))
   end
 
-  def test_skills_manifest_declares_schema_version_3
+  def test_skills_manifest_declares_v3_schema
     skill_manifest = YAML.safe_load(
       File.read(repo_file("skill-manifest.yml"), encoding: "UTF-8"),
       permitted_classes: [],
@@ -126,6 +128,7 @@ class StackPackManifestContractTest < Minitest::Test
 
     verification.fetch("checks").each do |check|
       check_exec = check.fetch("exec")
+
       assert File.file?(repo_file(check_exec)), "check exec missing: #{check_exec}"
     end
     assert File.directory?(repo_file(verification.fetch("system_tests")))
