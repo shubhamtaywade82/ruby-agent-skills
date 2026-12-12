@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
+> **Current milestone:** Iteration 209 — Rails application evaluation lane
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -739,3 +739,7 @@ Replaces the provisional `stack-pack/manifest.yml` with `stack-pack/agentic-rail
 ## Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
 
 Extends five existing skills in place, with no new skill: `rails-architecture` gains an architecture-classification precedence and a change-cost test; `ruby-service-objects` gains over-engineering guardrails; `ruby-clean-code` gains a boundary-check versus silent-fallback rule and a corrected RuboCop rescue-style note; `ai-code-review` and `change-review` gain a smell-is-not-a-finding rule, a finding contract, and tech-lead review lenses in a reference file. Adds three eval files (six cases) and three routing cases. The evaluation inventory moves from 642 to 648 cases. Details are in `CHANGELOG.md` under Iteration 208.
+
+## Iteration 209 — Rails application evaluation lane
+
+Adds `bin/rails-app-eval`, a booted Rails 8.1 API fixture under `benchmarks/rails-app/`, four tickets, and a grader that checks the patch policy itself. Details are in `CHANGELOG.md` under Iteration 209.

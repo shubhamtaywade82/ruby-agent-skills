@@ -1,3 +1,19 @@
+## Iteration 209 — Rails application evaluation lane
+
+Adds a graded lane that runs coding-agent changes against a bootable Rails 8.1 API fixture instead of a plain Ruby model.
+
+- `benchmarks/rails-app/fixture/`: a minimal sqlite, API-only application with a Projects and Tasks domain. It ships no `config/master.key` or encrypted credentials.
+- Four tickets (`benchmarks/rails-app/tickets/T1.yml`–`T4.yml`): list projects, validations, `Project#archive!`, and a CSV export that the prompt forbids from creating a service object. Each has a hidden acceptance test and a reference patch.
+- `lib/ruby_agent_skills/rails_app_eval.rb` and `bin/rails-app-eval`: the grader checks the patch policy itself (reserved paths, forbidden new files, paths inside the fixture), applies the patch with `git apply` to a fresh copy, and requires the fixture's test run to execute at least one test with no failures or errors.
+- Lane A (`reference`) is the control lane. The untouched fixture fails every ticket, the reference patches pass, and the T4 mutant (which adds `app/services/`) passes the acceptance test but is refused by the policy.
+- Lane B (`recorded DIR`) grades stored patches. A missing patch is `not_run`, never a pass.
+- Lane C (live agent) is not implemented; no command here invokes an agent.
+- `test/rails_app_eval_system_test.rb` runs the policy, the registry and patch-application checks in `bin/validate`. The booted reference lane runs only when `RAILS_APP_EVAL_BOOT=1` is set.
+
+Found and fixed during the first booted run: the T4 reference used `respond_to` in an `ActionController::API` controller without `ActionController::MimeResponds`. The acceptance test caught it; the test was not changed.
+
+Not verified in this iteration: the live lane, the `--app PATH` option from the plan, and any model-backed run. The fixture is a single design; its tickets are this lane's own, not an external benchmark.
+
 ## Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
 
 Extends five existing skills in place. No skill is added or renamed.
