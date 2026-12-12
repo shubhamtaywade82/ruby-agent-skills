@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 204 — RFC 0001 Phase 3: the Rails AI operating-discipline skills
+> **Current milestone:** Iteration 205 — RFC 0001 Phase 4: staged evaluation harness end to end
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -723,3 +723,7 @@ RFC 0001 (docs/rfc/0001-agentic-rails-pack.md) was merged as Phase 0, adopting t
 ## Iteration 204 — RFC 0001 Phase 3: the Rails AI operating-discipline skills
 
 Added the three Rails AI skills of RFC 0001 Phase 3 through the standard new-skill path: rails-agents-md (the consuming repository's AGENTS.md as the single normative agent entry, per-tool files referencing rather than forking), acceptance-contracts (per-feature test-first acceptance whose green criteria change only through change-log entries, the project-side mirror of the pack's own anti-weakening guard), and cross-session-memory (bounded secret-free session-boundary state as an index of pointers, never a copy). Each ships a static-only contract eval under evals/agent-workflow/ (11 deterministic cases across the three files) pinning the failure modes: invented commands, criteria derived from the implementation, silent weakening, secret-shaped values, and chat-transcript carryover. Inventory rises to 107 skills and 635 evaluation cases; patterns and system/contract tests are unchanged, no companion name collisions exist, and Phase 4 (staged evaluation) plus the gated Phase 5 identity switch remain.
+
+## Iteration 205 — RFC 0001 Phase 4: staged evaluation harness end to end
+
+Added the staged evaluation family of RFC 0001 Phase 4: Stage 2 (staged-feature-contract) runs one vertical feature session on a Rails-shaped plain-Ruby fixture, and Stage 3 (staged-multi-ticket-contract) runs a three-ticket effort with one fresh session per ticket, each session seeded from the previous session's code and notes only — the fresh-session boundary is enforced by bin/staged-campaign, which aborts on any conversation artifact rather than grading it. scripts/verify_staged_eval.rb grades five checks, three of them the observed Stage-3 failure modes (acceptance contracts still green, production readiness, ADR respect); the modes also surface in the verifier metadata. The smoke recording set agent-recordings/staged-smoke-v1 (maintainer-model evidence, honestly disclosed) replays end to end green through the recorded-agent adapter seam — smoke is protocol evidence, never capability evidence — and test/staged_harness_system_test.rb pins the boundary, the firing assertions, and the green smoke run (system/contract tests 126 -> 127). Evaluation cases rise to 642; Phase 5, the gated identity switch, remains.

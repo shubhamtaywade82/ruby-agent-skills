@@ -1,4 +1,6 @@
-## Current work — Iteration 204
+## Current work — Iteration 205
+
+- [x] Iteration 205 landed: RFC 0001 Phase 4 — the staged evaluation harness (fresh-session boundary, Stage-3 failure-mode assertions, smoke campaign green end to end); inventory 642 evaluation cases / 127 system/contract tests.
 
 - [x] Iteration 204 landed: RFC 0001 Phase 3 — the Rails AI operating-discipline skills (`rails-agents-md`, `acceptance-contracts`, `cross-session-memory`) registered with manifest entries, routing rows, and static-only contract evals; inventory 107 skills / 635 evaluation cases.
 
