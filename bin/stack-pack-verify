@@ -1,0 +1,25 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# bin/stack-pack-verify -- Stack Pack SDK conformance self-check
+# (RFC 0001, Phase 2).
+#
+# Resolves the six proposed agentic-sdlc-kit Stack Pack SDK methods
+# (detect / contributeProfile / resolveCommands / getRules / getSkills /
+# getVerificationChecks) from the declarative stack-pack/manifest.yml and
+# verifies each resolves to complete real data: markers in-tree, commands and
+# checks executable-file-backed, rules on disk, skills with manifest/on-disk
+# parity, and the MCP tool list mirroring the server's TOOL_SPECS surface.
+#
+# Usage:
+#   ruby bin/stack-pack-verify [--root DIR]
+#
+# Exit codes: 0 pass, 1 conformance failed, 2 invocation error.
+#
+# Invoked via `ruby` from bin/validate and the stack-pack-contract CI job
+# (the contents API commits new files mode 100644; a mode-only commit can
+# set the executable bit later, as bin/install's did).
+
+require_relative "../lib/ruby_agent_skills/stack_pack_verify"
+
+exit RubyAgentSkills::StackPackVerify.run(ARGV)
