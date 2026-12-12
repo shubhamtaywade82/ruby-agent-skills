@@ -48,3 +48,22 @@ jobs:
             '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"route_prompt","arguments":{"prompt":"add a migration with an index"}}}' \
             '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"list_companions","arguments":{}}}' \
             | ruby bin/mcp-server
+
+  # RFC 0001, Phase 2: pack-side Stack Pack SDK conformance self-check. The
+  # stack-pack surface (Surface B) is declarative data; this job resolves the
+  # six SDK methods (detect / contributeProfile / resolveCommands / getRules /
+  # getSkills / getVerificationChecks) exactly as the kit's adapter would,
+  # running only the pack's own verifier.
+  stack-pack-contract:
+    name: Stack Pack contract (v1)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        with:
+          ruby-version: "3.3"
+
+      - name: Stack Pack SDK conformance self-check (RFC 0001 Phase 2)
+        run: ruby bin/stack-pack-verify --root .
