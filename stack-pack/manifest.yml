@@ -8,7 +8,7 @@
 # the kit-side SDK contract freezes (RFC 0001 open question Q1).
 api_version: 1
 kind: technology-pack
-id: agentic-rails-pack            # stable identifier, decoupled from the repository name
+id: agentic-rails-pack            # stable identifier, matching the repository name since Phase 5
 display: Agentic Rails Pack
 language: ruby
 
@@ -80,6 +80,6 @@ compatibility:
 
 # Unchanged in this phase (RFC 0001 Phase 5 owns any switch).
 distribution:
-  git: https://github.com/shubhamtaywade82/ruby-agent-skills
+  git: https://github.com/shubhamtaywade82/agentic-rails-pack
   release_tag_format: vX.Y.Z
   checksums: SHA256SUMS

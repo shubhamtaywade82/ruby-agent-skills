@@ -2,15 +2,15 @@
 # See docs/CROSS_PACK_SCHEMA.md for the full v3 contract.
 schema_version: 3
 version: 2
-name: ruby-agent-skills
+name: agentic-rails-pack
 
 # v3 pack envelope (additive). Mirrors node-agent-skills's pack: block so a
 # cross-pack loader can read either pack's envelope with the same code.
 pack:
-  name: ruby-agent-skills
+  name: agentic-rails-pack
   language: ruby
   runtime: MRI 3.2+
-  homepage: https://github.com/shubhamtaywade82/ruby-agent-skills
+  homepage: https://github.com/shubhamtaywade82/agentic-rails-pack
   license: MIT
 
 installation:
@@ -2280,7 +2280,7 @@ cross_pack:
       snapshot: data/cross-pack/react-agent-skills.snapshot.yml
       seam_skill: rails-react-integration
       language: typescript
-  # ruby-agent-skills and node-agent-skills share ZERO skill names today
+  # agentic-rails-pack and node-agent-skills share ZERO skill names today
   # (the node pack prefixes every skill with `node-`). react-agent-skills
   # shares 8 names (see data/cross-pack/react-agent-skills.snapshot.yml).
   # cross_pack.name_collisions is the machine-checkable surface that the

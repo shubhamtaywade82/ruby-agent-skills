@@ -73,8 +73,8 @@ The verifier rejects unsafe tar entries before extraction, validates release met
 
 ## First checkout
 
-    git clone https://github.com/shubhamtaywade82/ruby-agent-skills.git
-    cd ruby-agent-skills
+    git clone https://github.com/shubhamtaywade82/agentic-rails-pack.git
+    cd agentic-rails-pack
     git checkout main
     git pull --ff-only
 

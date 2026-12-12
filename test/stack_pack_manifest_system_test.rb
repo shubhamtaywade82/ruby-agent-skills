@@ -145,7 +145,7 @@ class StackPackManifestContractTest < Minitest::Test
   def test_distribution_declares_the_current_git_home_and_release_discipline
     distribution = @manifest.fetch("distribution")
 
-    assert_equal "https://github.com/shubhamtaywade82/ruby-agent-skills", distribution.fetch("git")
+    assert_equal "https://github.com/shubhamtaywade82/agentic-rails-pack", distribution.fetch("git")
     assert_equal "vX.Y.Z", distribution.fetch("release_tag_format")
     assert_equal "SHA256SUMS", distribution.fetch("checksums")
   end

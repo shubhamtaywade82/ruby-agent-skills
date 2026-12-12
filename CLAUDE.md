@@ -1,10 +1,10 @@
-# CLAUDE.md — Claude Code orientation for ruby-agent-skills
+# CLAUDE.md — Claude Code orientation for agentic-rails-pack
 
-This file is the **Claude Code entry point** for the `ruby-agent-skills` skill pack. Claude Code reads `CLAUDE.md` first when entering a repository; this file tells Claude Code where the canonical contract lives and how to use this pack alongside its companions.
+This file is the **Claude Code entry point** for the `agentic-rails-pack` skill pack. Claude Code reads `CLAUDE.md` first when entering a repository; this file tells Claude Code where the canonical contract lives and how to use this pack alongside its companions.
 
 ## What this repository is
 
-`ruby-agent-skills` is a portable skill pack of agent-executable Ruby and Ruby on Rails engineering knowledge. It is **not a runnable application** — it has no Ruby entry point, no web server, no background workers. It is consumed by AI coding assistants (Claude Code first; also Cursor, Codex, Continue, Aider) via the `skills/<name>/SKILL.md` convention.
+`agentic-rails-pack` is a portable skill pack of agent-executable Ruby and Ruby on Rails engineering knowledge. It is **not a runnable application** — it has no Ruby entry point, no web server, no background workers. It is consumed by AI coding assistants (Claude Code first; also Cursor, Codex, Continue, Aider) via the `skills/<name>/SKILL.md` convention.
 
 The pack ships **107 skills** + **454 implementation patterns** + **642 evaluation cases** + **127 system/contract tests**, organized so an agent can classify a task, inspect a Rails repository, select skills and patterns, implement a bounded change, verify behavior, and report evidence.
 
@@ -21,7 +21,7 @@ In this order:
 This file is a Claude Code pointer. The canonical contract lives in `AGENTS.md`. To bind a project to the contract, drop a `./CLAUDE.md` in the project root with:
 
 ```markdown
-@import ./path/to/ruby-agent-skills/AGENTS.md
+@import ./path/to/agentic-rails-pack/AGENTS.md
 ```
 
 ## Skill content standard (binding for any change)
@@ -70,7 +70,7 @@ This pack declares two companion packs in `skill-manifest.yml`'s `cross_pack:` s
 
 **Claude Code routing rule**: when a task touches a Rails + Node boundary, load both seam skills (this pack's `rails-node-integration` and the companion's `node-ruby-integration`) plus the owning domain skills on each side. When only this pack is installed, do the Rails side and the seam, then report the Node-side follow-up with the owning companion skill (`node-ruby-integration` for the seam, `node-rest-api-design` / `node-postgresql-persistence` for the domain). **Never improvise Node guidance from this pack.**
 
-The 8 documented name collisions with `react-agent-skills` are listed in `data/cross-pack/react-agent-skills.snapshot.yml` (`documented_name_collisions`). `ruby-agent-skills` and `node-agent-skills` share **zero** name collisions (the node pack prefixes every skill with `node-`); see `data/cross-pack/node-agent-skills.snapshot.yml`.
+The 8 documented name collisions with `react-agent-skills` are listed in `data/cross-pack/react-agent-skills.snapshot.yml` (`documented_name_collisions`). `agentic-rails-pack` and `node-agent-skills` share **zero** name collisions (the node pack prefixes every skill with `node-`); see `data/cross-pack/node-agent-skills.snapshot.yml`.
 
 ## Commit discipline
 
