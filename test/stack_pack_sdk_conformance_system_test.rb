@@ -52,6 +52,7 @@ class StackPackSdkDataConformanceTest < Minitest::Test
       path = marker.fetch("path")
       path.start_with?("/") || path.split("/").include?("..")
     end
+
     assert_empty bad, "marker paths must be relative and in-tree"
   end
 
@@ -59,6 +60,7 @@ class StackPackSdkDataConformanceTest < Minitest::Test
     assert_equal "ruby", @manifest.fetch("language")
 
     runtimes = @manifest.fetch("runtimes")
+
     assert_match(/\A>=\s*\d+\.\d+/, runtimes.fetch("ruby").to_s)
     assert_match(/\A>=\s*\d+\.\d+/, runtimes.fetch("rails").to_s)
   end
@@ -68,8 +70,8 @@ class StackPackSdkDataConformanceTest < Minitest::Test
     defaults = @manifest.fetch("profile").fetch("defaults")
 
     assert_operator conventions.length, :>=, 3,
-                   "the Rails AI operating conventions must carry through"
-    assert conventions.all? { |entry| !entry.to_s.strip.empty? }
+                    "the Rails AI operating conventions must carry through"
+    assert(conventions.all? { |entry| !entry.to_s.strip.empty? })
     %w[test_command system_test_command].each do |key|
       refute_empty defaults.fetch(key).to_s, "profile default #{key} must resolve"
     end
@@ -80,15 +82,16 @@ class StackPackSdkDataConformanceTest < Minitest::Test
     ids = commands.map { |entry| entry.fetch("id") }
 
     assert_equal ids.uniq, ids, "command ids must be unique"
-    missing = commands.select { |command| !File.file?(repo_file(command.fetch("exec"))) }
+    missing = commands.reject { |command| File.file?(repo_file(command.fetch("exec"))) }
+
     assert_empty missing, "command execs must resolve in this repository"
   end
 
   def test_resolve_commands_run_in_consumer_projects_with_purpose
     commands = @manifest.fetch("commands")
 
-    assert commands.all? { |command| command.fetch("runs_in") == "consumer-project" }
-    assert commands.all? { |command| !command.fetch("purpose").to_s.empty? }
+    assert(commands.all? { |command| command.fetch("runs_in") == "consumer-project" })
+    assert(commands.all? { |command| !command.fetch("purpose").to_s.empty? })
   end
 
   def test_get_rules_resolves_the_rule_documents
@@ -96,6 +99,7 @@ class StackPackSdkDataConformanceTest < Minitest::Test
 
     assert_equal %w[AGENTS.md router/ROUTING.md], rules.sort
     missing = rules.reject { |path| File.file?(repo_file(path)) }
+
     assert_empty missing, "rule documents must exist in this repository"
   end
 
@@ -139,6 +143,7 @@ class StackPackSdkDataConformanceTest < Minitest::Test
     missing = verification.fetch("checks").reject do |check|
       File.file?(repo_file(check.fetch("exec")))
     end
+
     assert_empty missing, "verification check execs must resolve in this repository"
   end
 
@@ -170,7 +175,7 @@ class StackPackSdkSurfaceConformanceTest < Minitest::Test
     stdout, _stderr, status = run_cli(ROOT)
 
     assert_predicate status, :success?, "bin/stack-pack-verify failed"
-    assert SDK_METHODS.all? { |method| stdout.include?(method) }
+    assert(SDK_METHODS.all? { |method| stdout.include?(method) })
     assert_includes stdout, "PASSED"
   end
 

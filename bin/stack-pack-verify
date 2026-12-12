@@ -79,9 +79,7 @@ conventions = Array(manifest.dig("profile", "conventions"))
 errors << "contributeProfile(): no conventions resolvable" if conventions.empty?
 defaults = manifest.dig("profile", "defaults") || {}
 %w[test_command system_test_command].each do |key|
-  if defaults[key].to_s.empty?
-    errors << "contributeProfile(): default #{key} does not resolve"
-  end
+  errors << "contributeProfile(): default #{key} does not resolve" if defaults[key].to_s.empty?
 end
 
 # resolveCommands(): command records with real exec paths.
@@ -101,9 +99,7 @@ else
     if command["runs_in"] != "consumer-project"
       errors << "resolveCommands(): #{id} must run_in consumer-project"
     end
-    if command["purpose"].to_s.empty?
-      errors << "resolveCommands(): #{id} has no purpose"
-    end
+    errors << "resolveCommands(): #{id} has no purpose" if command["purpose"].to_s.empty?
   end
 end
 
@@ -175,8 +171,8 @@ else
     check_exec = check["exec"].to_s
     next if File.file?(File.join(root, check_exec))
 
-    errors << "getVerificationChecks(): check #{check['id']} exec does not resolve:" \
-              " #{check_exec.inspect}"
+    errors << "getVerificationChecks(): check #{check['id']} exec does not resolve: " \
+              "#{check_exec.inspect}"
   end
 end
 system_tests_dir = verification["system_tests"].to_s
