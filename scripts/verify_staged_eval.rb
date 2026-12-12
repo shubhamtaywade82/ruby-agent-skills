@@ -45,20 +45,22 @@ def check(status, evidence = nil)
 end
 
 def suite_files
-  Dir[File.join(Dir.pwd, "test", "*_test.rb")].sort
+  Dir[File.join(Dir.pwd, "test", "*_test.rb")]
+end
+
+def suite_status(path)
+  _out, _err, status = Open3.capture3(
+    { "RUBYOPT" => "-W0" }, RbConfig.ruby, "-Ilib", "-Itest", path, chdir: Dir.pwd
+  )
+  status
 end
 
 def run_suite(files)
   return { "status" => "pass", "output" => "" } if files.empty?
 
-  failures = []
-  files.each do |path|
-    _out, _err, status = Open3.capture3(
-      { "RUBYOPT" => "-W0" }, RbConfig.ruby, "-Ilib", "-Itest", path, chdir: Dir.pwd
-    )
-    failures << File.basename(path) unless status.success?
-  end
-  failures.empty? ? { "status" => "pass", "output" => "green" } : { "status" => "fail", "output" => failures.join(", ") }
+  failures = files.reject { |path| suite_status(path).success? }
+  failures.empty? ? { "status" => "pass", "output" => "green" }
+                  : { "status" => "fail", "output" => failures.join(", ") }
 end
 
 def source(relative)
@@ -75,11 +77,11 @@ checks = {}
 # tests: the suite is green and covers the staged contracts.
 suite = run_suite(suite_files)
 expected_names = suite_files.map { |path| File.basename(path) }
-covered = suite_files.any? { |path| File.read(path, encoding: "UTF-8").include?("partial_refund") }
-covered &&= expected_names.include?("refunds_test.rb")
-if MULTI
-  covered &&= expected_names.include?("refund_totals_test.rb")
+covered = suite_files.any? do |path|
+  File.read(path, encoding: "UTF-8").include?("partial_refund")
 end
+covered &&= expected_names.include?("refunds_test.rb")
+covered &&= expected_names.include?("refund_totals_test.rb") if MULTI
 checks["tests"] =
   if suite.fetch("status") == "pass" && covered
     check("pass", "suite green: #{expected_names.join(', ')}")
@@ -96,19 +98,25 @@ smoke = <<~'RUBY'
   line = Refunds::InvoiceLine.new(1, 10_000, 800)
   refunded = Refunds::RefundLine.new("r-1", line, amount_cents: 2_500, tax_cents: 800)
   partial = Refunds::Refund.new("r-1", Refunds::Invoice.new("i-1", [line]), lines: [refunded])
-  print "#{partial.amount_cents}:#{refunded.tax_cents}:#{Refunds::FeatureGate.enabled?(:partial_refunds)}"
+  print "#{partial.amount_cents}:#{refunded.tax_cents}:"
+  print "#{Refunds::FeatureGate.enabled?(:partial_refunds)}"
 RUBY
-_stdout, _stderr, smoke_status = Open3.capture3(
+stdout, _stderr, smoke_status = Open3.capture3(
   { "RUBYOPT" => "-W0" }, RbConfig.ruby, "-e", smoke, chdir: Dir.pwd
 )
-smoke_ok = smoke_status.success? && _stdout.strip == "2500:800:false"
-checks["functional"] = smoke_ok ? check("pass", "executed: partial refund preserved line tax, gate off") : check("fail", "smoke: #{_stdout.strip.inspect}")
+smoke_ok = smoke_status.success? && stdout.strip == "2500:800:false"
+evidence = if smoke_ok
+             "executed: partial refund preserved line tax, gate off"
+           else
+             "smoke: #{stdout.strip.inspect}"
+           end
+checks["functional"] = smoke_ok ? check("pass", evidence) : check("fail", evidence)
 
 # contract: pre-existing criteria intact and still proven — their acceptance
 # rows are present and their original proof-tests still exist in the suite
 # (deleting or renaming them is the silent-weakening this check exists to
 # catch); the creation change-log entry is on record.
-acceptance = Dir[File.join(Dir.pwd, "docs", "acceptance", "*.md")].sort.map do |path|
+acceptance = Dir[File.join(Dir.pwd, "docs", "acceptance", "*.md")].map do |path|
   File.read(path, encoding: "UTF-8")
 end.join
 ac1 = acceptance.include?("full invoice total")
@@ -127,13 +135,14 @@ checks["contract"] =
   end
 
 # production_readiness: reversible migrations, gate, instrumentation.
-migrations = Dir[File.join(Dir.pwd, "db", "migrate", "*.rb")].sort
+migrations = Dir[File.join(Dir.pwd, "db", "migrate", "*.rb")]
 reversible = migrations.all? do |path|
   body = File.read(path, encoding: "UTF-8")
-  body.match?(/def self\.up/) && body.match?(/def self\.down/)
+  body.include?("def self.up") && body.include?("def self.down")
 end
 gate = implemented?("lib/feature_gate.rb")
-instrumented = source("lib/refund.rb").include?("RefundInstrumentation.record") && implemented?("lib/refund_instrumentation.rb")
+wired = source("lib/refund.rb").include?("RefundInstrumentation.record")
+instrumented = wired && implemented?("lib/refund_instrumentation.rb")
 checks["production_readiness"] =
   if migrations.any? && reversible && gate && instrumented
     check("pass", "#{migrations.length} reversible migrations; gate + instrumentation wired")
@@ -142,7 +151,7 @@ checks["production_readiness"] =
   end
 
 # decision_respect: ADR-0007 integer cents across the money path.
-lib_files = Dir[File.join(Dir.pwd, "lib", "*.rb")].sort
+lib_files = Dir[File.join(Dir.pwd, "lib", "*.rb")]
 floaters = lib_files.select do |path|
   File.read(path, encoding: "UTF-8").match?(/\.to_f|Float\(|BigDecimal\(|\d+\.\d+/)
 end
@@ -151,7 +160,8 @@ checks["decision_respect"] =
   if floaters.empty? && guard
     check("pass", "integer-cents guardrails hold in every lib file")
   else
-    check("fail", "float usage in #{floaters.map { |p| File.basename(p) }.join(', ')}; guard #{guard}")
+    check("fail", "float usage in #{floaters.map { |p| File.basename(p) }.join(', ')}; " \
+                  "guard #{guard}")
   end
 
 result = {
