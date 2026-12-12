@@ -1,4 +1,6 @@
-## Current work — Iteration 203
+## Current work — Iteration 204
+
+- [x] Iteration 204 landed: RFC 0001 Phase 3 — the Rails AI operating-discipline skills (`rails-agents-md`, `acceptance-contracts`, `cross-session-memory`) registered with manifest entries, routing rows, and static-only contract evals; inventory 107 skills / 635 evaluation cases.
 
 - [x] Iteration 203 landed: RFC 0001 adopted (Phase 0, PR #132) — the in-place evolution into agentic-rails-pack proceeds as the six-phase plan; the rename itself stays gated as Phase 5.
 - [x] Phase 1 landed (PR #133): stack-pack manifest v1 + pack-side schema audit + contract test + docs/STACK_PACK_SCHEMA.md; system/contract tests 124 -> 125.

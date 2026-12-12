@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 203 — RFC 0001 adopted: stack-pack surface, Phases 0-2
+> **Current milestone:** Iteration 204 — RFC 0001 Phase 3: the Rails AI operating-discipline skills
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -719,3 +719,7 @@ Executed the pack's first full end-to-end review and fixed all 66 findings it re
 ## Iteration 203 — RFC 0001 adopted: stack-pack surface, Phases 0-2
 
 RFC 0001 (docs/rfc/0001-agentic-rails-pack.md) was merged as Phase 0, adopting the in-place evolution of the repository into agentic-rails-pack as a six-phase plan with per-phase gates. Phase 1 added the declarative Stack Pack surface (stack-pack/manifest.yml, api_version 1, stable pack id decoupled from the repository name) with a pack-side schema audit (closed key sets, YAML.safe_load, path resolution), a contract test, and docs/STACK_PACK_SCHEMA.md. Phase 2 added the SDK conformance self-check: bin/stack-pack-verify resolves the six proposed agentic-sdlc-kit SDK methods from the manifest — including getSkills() manifest/on-disk parity and MCP tool parity against the server TOOL_SPECS source — and the stack-pack-contract CI job runs it on every push/PR alongside the two-class conformance system test. System/contract tests rose 124 -> 126; skills, patterns, and evaluation cases are unchanged; Surface A remains byte-compatible. Phases 3 (Rails AI skills), 4 (staged evaluation), and 5 (the gated identity switch) remain.
+
+## Iteration 204 — RFC 0001 Phase 3: the Rails AI operating-discipline skills
+
+Added the three Rails AI skills of RFC 0001 Phase 3 through the standard new-skill path: rails-agents-md (the consuming repository's AGENTS.md as the single normative agent entry, per-tool files referencing rather than forking), acceptance-contracts (per-feature test-first acceptance whose green criteria change only through change-log entries, the project-side mirror of the pack's own anti-weakening guard), and cross-session-memory (bounded secret-free session-boundary state as an index of pointers, never a copy). Each ships a static-only contract eval under evals/agent-workflow/ (11 deterministic cases across the three files) pinning the failure modes: invented commands, criteria derived from the implementation, silent weakening, secret-shaped values, and chat-transcript carryover. Inventory rises to 107 skills and 635 evaluation cases; patterns and system/contract tests are unchanged, no companion name collisions exist, and Phase 4 (staged evaluation) plus the gated Phase 5 identity switch remain.
