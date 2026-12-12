@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 202 — End-to-end pack review: 66 findings fixed
+> **Current milestone:** Iteration 203 — RFC 0001 adopted: stack-pack surface, Phases 0-2
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -715,3 +715,7 @@ Corrects inventory claims that had drifted from the repository and makes them ma
 ## Iteration 202 — End-to-end pack review: 66 findings fixed
 
 Executed the pack's first full end-to-end review and fixed all 66 findings it recorded (12 P1, 19 P2, 35 P3) across skill content and docs, the manifest, router contracts, MCP permission policy, the installer and release pipeline, the eval/benchmark harness, and CI; the review log with per-finding locations is `docs/E2E_REVIEW_2026-12.md`. Cross-pack seam `eval_cases` paths are now validated by `bin/cross-pack-verify`, whose standalone default-root resolution was also corrected (off-by-one found during clean-tree verification), and `reusable-ruby-ci.yml` covers Ruby 3.2, 3.3, and 3.4 after Ruby 3.2.9 was verified green locally. Inventory remains unchanged (104 skills, 454 patterns, 624 evaluation cases, 124 system/contract tests).
+
+## Iteration 203 — RFC 0001 adopted: stack-pack surface, Phases 0-2
+
+RFC 0001 (docs/rfc/0001-agentic-rails-pack.md) was merged as Phase 0, adopting the in-place evolution of the repository into agentic-rails-pack as a six-phase plan with per-phase gates. Phase 1 added the declarative Stack Pack surface (stack-pack/manifest.yml, api_version 1, stable pack id decoupled from the repository name) with a pack-side schema audit (closed key sets, YAML.safe_load, path resolution), a contract test, and docs/STACK_PACK_SCHEMA.md. Phase 2 added the SDK conformance self-check: bin/stack-pack-verify resolves the six proposed agentic-sdlc-kit SDK methods from the manifest — including getSkills() manifest/on-disk parity and MCP tool parity against the server TOOL_SPECS source — and the stack-pack-contract CI job runs it on every push/PR alongside the two-class conformance system test. System/contract tests rose 124 -> 126; skills, patterns, and evaluation cases are unchanged; Surface A remains byte-compatible. Phases 3 (Rails AI skills), 4 (staged evaluation), and 5 (the gated identity switch) remain.
