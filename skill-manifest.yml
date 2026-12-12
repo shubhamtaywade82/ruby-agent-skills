@@ -329,6 +329,14 @@ skills:
     companion_owners:
       - node-agent-skills/node-skill-routing-contract
       - react-agent-skills/agent-workflow
+  rails-agents-md:
+    family: meta
+    path: skills/rails-agents-md/SKILL.md
+    triggers: [AGENTS.md, agent entry file, normative agent entry, CLAUDE.md pointer, per-tool agent files, agent conventions, establish AGENTS.md, agent entry maintenance]
+  cross-session-memory:
+    family: meta
+    path: skills/cross-session-memory/SKILL.md
+    triggers: [cross-session memory, session state, multi-session state, memory index, resume effort, session boundary, carry state across sessions, architecture decision index]
   change-review:
     family: meta
     path: skills/change-review/SKILL.md
@@ -349,6 +357,10 @@ skills:
     family: planning
     path: skills/planning-spec/SKILL.md
     triggers: [write a spec, feature spec, PRD, specification, spec from conversation, test seams]
+  acceptance-contracts:
+    family: planning
+    path: skills/acceptance-contracts/SKILL.md
+    triggers: [acceptance contract, acceptance criteria, test-first acceptance, contract change log, done criteria, green criteria, acceptance list, criterion weakening]
   planning-tickets:
     family: planning
     path: skills/planning-tickets/SKILL.md
@@ -1559,6 +1571,39 @@ evaluations:
     schema: docs/EVAL_SCHEMA.md
     paths:
       - evals/agent-workflow/planning-wayfinder-contract.yml
+    checks:
+      - functional
+      - tests
+      - contract
+      - scope_control
+
+  rails-agents-md:
+    source: rails-ai-disciplines-v1
+    schema: docs/EVAL_SCHEMA.md
+    paths:
+      - evals/agent-workflow/rails-agents-md-contract.yml
+    checks:
+      - functional
+      - tests
+      - contract
+      - scope_control
+
+  acceptance-contracts:
+    source: rails-ai-disciplines-v1
+    schema: docs/EVAL_SCHEMA.md
+    paths:
+      - evals/agent-workflow/acceptance-contracts-contract.yml
+    checks:
+      - functional
+      - tests
+      - contract
+      - scope_control
+
+  cross-session-memory:
+    source: rails-ai-disciplines-v1
+    schema: docs/EVAL_SCHEMA.md
+    paths:
+      - evals/agent-workflow/cross-session-memory-contract.yml
     checks:
       - functional
       - tests

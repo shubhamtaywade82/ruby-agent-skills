@@ -49,9 +49,12 @@ This file defines how an agent should select and compose skills.
 | Branch/PR/diff review for standards and spec fidelity | change-review | stack-minimality-review, rubocop, relevant domain skill |
 | Stress-test a plan or design with the user | planning-interview | ruby-domain-modeling |
 | Write a spec from a discussed feature | planning-spec | planning-tracker, owning domain skill |
+| Create or maintain a feature's test-first acceptance contract whose green criteria change only through a change log | acceptance-contracts | planning-spec, planning-tracker, change-review |
 | Break a spec or plan into tickets | planning-tickets | planning-tracker, rails-database-engineering (schema expand–contract) |
 | Chart an effort larger than one session | planning-wayfinder | planning-interview, planning-tracker |
 | Read, create, link, or validate planning items | planning-tracker | the planning skill that owns the item |
+| Establish or maintain the project's normative agent entry (`AGENTS.md`) with per-tool files referencing it | rails-agents-md | agent-workflow, ruby-clean-code |
+| Carry bounded, secret-free state across agent sessions for a multi-session effort | cross-session-memory | planning-wayfinder, planning-tracker, rails-agents-md |
 | Over-engineering review | stack-minimality-review | relevant domain review skill |
 | Whole-repository minimality audit | stack-minimality-audit | stack-minimality |
 | Deliberate simplification debt | stack-minimality-debt | stack-minimality |
