@@ -54,7 +54,7 @@ The pack includes its own skill-routing MCP server (`bin/mcp-server`). For appli
 After a public routing campaign completes, the campaign finalization path regenerates the canonical routing analysis automatically. The analyzer remains directly runnable for independent inspection:
 
     ruby bin/routing-analyze ./routing-campaign-output/campaign.json \
-      --output ./routing-campaign-output/analysis.json
+        --output ./routing-campaign-output/analysis.json
 
 The analyzer recomputes completion and routing metrics from the recorded runs and rejects structurally inconsistent or incomplete campaigns rather than filling missing measurements.
 
@@ -120,7 +120,7 @@ skills/rails-active-record/
 | Skills | **104** |
 | Implementation patterns | **454** |
 | Evaluation cases | **624** |
-| Dedicated system/contract tests | **124** |
+| Dedicated system/contract tests | **125** |
 | Manifest version | **2** (cross-pack schema v3) |
 
 The exact inventory is governed by `skill-manifest.yml`; `bin/validate` is the source of truth for library-contract validation.
@@ -665,7 +665,7 @@ Validation covers:
 - adversarial routing quality contracts
 - benchmark fixture consistency
 
-The validation suite currently reports the same inventory shown above: **104 skills**, **454 implementation patterns**, **624 evaluation cases**, and **124 dedicated system/contract tests**.
+The validation suite currently reports the same inventory shown above: **104 skills**, **454 implementation patterns**, **624 evaluation cases**, and **125 dedicated system/contract tests**.
 
 The exact counts are enforced by `scripts/audit_repository_completeness.rb` and `bin/validate`.
 
