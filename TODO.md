@@ -1,4 +1,6 @@
-## Current work — Iteration 205
+## Current work — Iteration 206
+
+- [x] Iteration 206 landed: RFC 0001 Phase 5 — the repository renamed to agentic-rails-pack (all old URLs redirect; v1.6.0 line intact), current-facing identity switched, both companion packs re-pinned with tests green, and the evolution complete.
 
 - [x] Iteration 205 landed: RFC 0001 Phase 4 — the staged evaluation harness (fresh-session boundary, Stage-3 failure-mode assertions, smoke campaign green end to end); inventory 642 evaluation cases / 127 system/contract tests.
 

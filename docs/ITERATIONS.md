@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 205 — RFC 0001 Phase 4: staged evaluation harness end to end
+> **Current milestone:** Iteration 206 — RFC 0001 Phase 5: the identity switch, complete
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -727,3 +727,7 @@ Added the three Rails AI skills of RFC 0001 Phase 3 through the standard new-ski
 ## Iteration 205 — RFC 0001 Phase 4: staged evaluation harness end to end
 
 Added the staged evaluation family of RFC 0001 Phase 4: Stage 2 (staged-feature-contract) runs one vertical feature session on a Rails-shaped plain-Ruby fixture, and Stage 3 (staged-multi-ticket-contract) runs a three-ticket effort with one fresh session per ticket, each session seeded from the previous session's code and notes only — the fresh-session boundary is enforced by bin/staged-campaign, which aborts on any conversation artifact rather than grading it. scripts/verify_staged_eval.rb grades five checks, three of them the observed Stage-3 failure modes (acceptance contracts still green, production readiness, ADR respect); the modes also surface in the verifier metadata. The smoke recording set agent-recordings/staged-smoke-v1 (maintainer-model evidence, honestly disclosed) replays end to end green through the recorded-agent adapter seam — smoke is protocol evidence, never capability evidence — and test/staged_harness_system_test.rb pins the boundary, the firing assertions, and the green smoke run (system/contract tests 126 -> 127). Evaluation cases rise to 642; Phase 5, the gated identity switch, remains.
+
+## Iteration 206 — RFC 0001 Phase 5: the identity switch, complete
+
+Executed the gated identity switch of RFC 0001 with its precondition met (Phases 1-4 merged and stable) and its approval on record: the repository was renamed shubhamtaywade82/ruby-agent-skills -> shubhamtaywade82/agentic-rails-pack via the admin API, with every old URL (web, git, tags, release assets) verified to 301-redirect and the published v1.6.0 line still resolving. PR #138 switched the current-facing identity: URLs, future archive naming (agentic-rails-pack-vX.Y.Z.tar.gz), and display names, while the RUBY_AGENT_* environment protocol, the .ruby-agent-skills/ metadata directory, and every historical record stay unchanged; the affected pins (pack envelope, cross-pack routing result, stack-pack git home, release-archive naming) moved deliberately. Both companion packs re-pinned the same day — node-agent-skills (230 tests green) and react-agent-skills (39 tests green) — with node's router also discovering the pre-rename directory alias so existing checkouts keep working. RFC 0001 is complete: the repository is agentic-rails-pack, with the same git history and 107 skills, 454 patterns, 642 evaluation cases, and 127 system/contract tests.
