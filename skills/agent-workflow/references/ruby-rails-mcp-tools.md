@@ -302,11 +302,11 @@ Register it alongside (not instead of) whichever external app tools are justifie
 ```json
 {
   "mcpServers": {
-    "ruby-agent-skills": {
+    "agentic-rails-pack": {
       "command": "ruby",
-      "args": ["/absolute/path/to/ruby-agent-skills/bin/mcp-server"],
+      "args": ["/absolute/path/to/agentic-rails-pack/bin/mcp-server"],
       "env": {
-        "RUBY_AGENT_SKILLS_ROOT": "/absolute/path/to/ruby-agent-skills"
+        "RUBY_AGENT_SKILLS_ROOT": "/absolute/path/to/agentic-rails-pack"
       }
     }
   }
@@ -346,7 +346,7 @@ Use `ActionMCP` only when the Rails application itself must publish a networked 
 | `debug-mcp` | Ruby gem | Global or project bundle | Optional |
 | `ActionMCP` | Ruby gem / Rails engine | Project bundle, generators, migrations | Yes |
 | `@ruby-mcp/gems-mcp` | npm package | Standalone Node tooling | No |
-| `ruby-agent-skills` `bin/mcp-server` | This repository (stdlib Ruby) | Run from pack checkout | No |
+| `agentic-rails-pack` `bin/mcp-server` | This repository (stdlib Ruby) | Run from pack checkout | No |
 | `rails-ai-context` | Ruby gem | Global or project bundle | Optional |
 | `rails-ai-bridge` | Ruby gem | Global or project bundle | Optional |
 | `active_mcp` | Ruby gem / Rails engine | Project bundle, generators | Yes |

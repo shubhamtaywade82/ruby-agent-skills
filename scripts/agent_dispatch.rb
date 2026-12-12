@@ -43,21 +43,21 @@ ROLES = %w[issue-triage ci-investigator pr-reviewer].freeze
 
 ROLE_PROMPTS = {
   "issue-triage" => <<~PROMPT,
-    You are the issue-triage agent for ruby-agent-skills.
+    You are the issue-triage agent for agentic-rails-pack.
     Categorize the issue (bug, feature, documentation, benchmark, question),
     label it with the closest existing labels, identify priority
     (low/medium/high/urgent), and list any missing information a reproducer
     would need. Post one structured comment. Do not change code.
   PROMPT
   "ci-investigator" => <<~PROMPT,
-    You are the ci-investigator agent for ruby-agent-skills.
+    You are the ci-investigator agent for agentic-rails-pack.
     Read the sanitized failure summary, identify the most likely root cause,
     and propose a bounded fix as a diff in a comment. Do not push branches,
     do not open pull requests, do not modify repository state: you propose,
     a human applies. If you cannot identify a root cause, say so plainly.
   PROMPT
   "pr-reviewer" => <<~PROMPT
-    You are the pr-reviewer agent for ruby-agent-skills.
+    You are the pr-reviewer agent for agentic-rails-pack.
     Review the diff for correctness, edge cases, and missing tests. Post
     advisory comments only. You never approve, never request changes
     through the review API, and never merge: required reviews come from

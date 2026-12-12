@@ -18,7 +18,7 @@ require "yaml"
 module RubyAgentSkills
   module MCP
     PROTOCOL_VERSION = "2024-11-05"
-    SERVER_NAME = "ruby-agent-skills"
+    SERVER_NAME = "agentic-rails-pack"
     SERVER_VERSION = "1.0.0"
 
     class ToolError < StandardError; end

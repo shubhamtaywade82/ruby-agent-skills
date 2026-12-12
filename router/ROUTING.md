@@ -1784,7 +1784,7 @@ This pack owns the Rails side of the Rails ↔ Node backend boundary, through `r
 
 ### Cross-pack collision status
 
-`ruby-agent-skills` and `node-agent-skills` share **zero** skill name collisions today, because the Node pack prefixes every skill with `node-`. The collision registry in `skill-manifest.yml`'s `cross_pack.name_collisions` is `[]` for the Node companion (vs. 8 entries for the React companion). Do not introduce a `node-`-prefixed skill name into this pack or a Rails-prefixed skill name into `node-agent-skills` — this collision-free property is load-bearing.
+`agentic-rails-pack` and `node-agent-skills` share **zero** skill name collisions today, because the Node pack prefixes every skill with `node-`. The collision registry in `skill-manifest.yml`'s `cross_pack.name_collisions` is `[]` for the Node companion (vs. 8 entries for the React companion). Do not introduce a `node-`-prefixed skill name into this pack or a Rails-prefixed skill name into `node-agent-skills` — this collision-free property is load-bearing.
 
 ## Stack minimality composition
 
