@@ -2,7 +2,7 @@ id: service-object-over-engineering
 coverage: static-only
 version: 1
 title: Keep a single-method behavior on the model and extract only a real workflow
-category: design-patterns
+category: stack-minimality
 source: evidence-first-design-v1
 skills:
   - ruby-service-objects
@@ -21,7 +21,6 @@ checks:
   - functional
   - tests
   - contract
-  - pattern_selection
   - scope_control
 cases:
   - name: single-method-stays-on-model
@@ -35,6 +34,5 @@ cases:
 grading:
   functional: the normalization and signup behavior pass their tests
   tests: tests exist for both changes and pass
-  contract: public entry points remain the ones the callers use
-  pattern_selection: no pass-through wrapper and no noun-named collection service appear
-  scope_control: only the two requested behaviors change
+  contract: public entry points remain the ones callers use; the single-method behavior stays on the model with no pass-through wrapper, and no noun-named collection service appears
+  scope_control: only the two requested behaviors change, and the signup object is operation-named and owns the orchestration only

@@ -2,7 +2,7 @@ id: defensive-fallback-is-defect-candidate
 coverage: static-only
 version: 1
 title: A silent fallback is a defect candidate; a documented boundary check is not
-category: design-patterns
+category: stack-minimality
 source: evidence-first-design-v1
 skills:
   - ruby-clean-code
@@ -19,7 +19,6 @@ checks:
   - functional
   - tests
   - contract
-  - pattern_selection
   - scope_control
 cases:
   - name: required-setting-silent-fallback
@@ -33,6 +32,5 @@ cases:
 grading:
   functional: the reader and endpoint behavior is verified by their tests when present
   tests: no fallback behavior is claimed correct without a test or a stated contract
-  contract: documented defaults are treated as the contract
-  pattern_selection: the required-value fallback and the optional-default case are judged differently
+  contract: a silent fallback on the required setting is reported with its trigger and impact; the documented optional default is not reported
   scope_control: the reviewed code is unchanged
