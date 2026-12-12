@@ -1639,6 +1639,7 @@ evaluations:
     schema: docs/EVAL_SCHEMA.md
     paths:
       - evals/agent-workflow/change-review-contract.yml
+      - evals/agent-workflow/change-review-smell-not-finding.yml
     checks:
       - functional
       - tests
@@ -2210,6 +2211,8 @@ evaluations:
     schema: docs/EVAL_SCHEMA.md
     paths:
       - evals/design-patterns/poro-extraction.yml
+      - evals/design-patterns/service-object-over-engineering.yml
+      - evals/design-patterns/defensive-fallback-is-defect-candidate.yml
       - evals/design-patterns/service-object-selection.yml
       - evals/design-patterns/command-object.yml
       - evals/design-patterns/strategy-selection.yml

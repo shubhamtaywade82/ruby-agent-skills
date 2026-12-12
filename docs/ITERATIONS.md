@@ -2,7 +2,7 @@
 
 The repository is built in numbered iterations. This file is the ordered history, oldest first: one section per iteration with a short summary. `CHANGELOG.md` keeps the itemized changes, newest first.
 
-> **Current milestone:** Iteration 207 — Stack pack: the kit `pack.yml` replaces the provisional manifest
+> **Current milestone:** Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
 
 No entry was recorded for iterations before 41, or for 68, 80, 107, and 108.
 
@@ -735,3 +735,7 @@ Executed the gated identity switch of RFC 0001 with its precondition met (Phases
 ## Iteration 207 — Stack pack: the kit `pack.yml` replaces the provisional manifest
 
 Replaces the provisional `stack-pack/manifest.yml` with `stack-pack/agentic-rails-pack/pack.yml` in the agentic-sdlc-kit schema. The pack claims `agentic-rails` and supersedes the shipped `ruby-rails` pack, carrying its rails-flow-explorer code-intelligence contribution over. A local conformance mirror (`scripts/kit_stack_pack_conformance.rb`) and its system test replace the retired verifier and two manifest tests; CI adds a `kit-pack-conformance` job pinned to a kit commit. Details are in `CHANGELOG.md` under Iteration 207.
+
+## Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
+
+Extends five existing skills in place, with no new skill: `rails-architecture` gains an architecture-classification precedence and a change-cost test; `ruby-service-objects` gains over-engineering guardrails; `ruby-clean-code` gains a boundary-check versus silent-fallback rule and a corrected RuboCop rescue-style note; `ai-code-review` and `change-review` gain a smell-is-not-a-finding rule, a finding contract, and tech-lead review lenses in a reference file. Adds three eval files (six cases) and three routing cases. The evaluation inventory moves from 642 to 648 cases. Details are in `CHANGELOG.md` under Iteration 208.

@@ -1,3 +1,16 @@
+## Iteration 208 — Evidence-first skill extensions: architecture, service, clean-code and review rules
+
+Extends five existing skills in place. No skill is added or renamed.
+
+- `rails-architecture`: a classification of local, boundary and structural changes; a precedence order (ADR, local pattern, Rails convention, least complex reversible option, ask); and a change-cost test that counts the files a realistic next variant would touch.
+- `ruby-service-objects`: over-engineering guardrails (single-method behavior stays on the model, pass-through wrappers, noun-named collections, duplicated validations) and an extraction test: the caller must lose a decision, not just lines.
+- `ruby-clean-code`: a boundary-check versus redundant-hedging rule, with judgement smells (`rescue; nil`, silent defaults on required settings) and the legitimate forms. The RuboCop note is corrected: `Style/RescueStandardError` defaults to `explicit`, which flags a bare `rescue` and does not flag `rescue StandardError`. Checked against the RuboCop cops_style docs (latest, RuboCop 1.93 at the time of the check). RuboCop was not run locally.
+- `ai-code-review` and `change-review`: a "smell is not a finding" rule; a seven-field finding contract (axis, severity, location, trigger, impact, basis, verification status); a rule to check dynamic dispatch before calling code dead; and eight tech-lead lenses in `skills/ai-code-review/references/tech-lead-lenses.md`, each with its non-findings.
+- Eval: three files (`change-review-smell-not-finding`, `service-object-over-engineering`, `defensive-fallback-is-defect-candidate`), six cases, all `coverage: static-only`. The evaluation inventory moves from 642 to 648 cases.
+- Routing: three adversarial cases in `router/ROUTING_CASES.yml` (single-method behavior versus service; smell review versus defect finding; boundary check versus silent fallback).
+
+Not verified in this iteration: the eval cases were not executed against a model or the benchmark campaign; they are contract-level cases. The original plan named the Rails request lifecycle and a skill-quality loop; those are deferred (see docs/roadmap/ECOSYSTEM-BACKLOG.md when it lands in the kit repo).
+
 ## Iteration 207 — Stack pack: the kit's `pack.yml` replaces the provisional manifest
 
 - The stack pack now uses the agentic-sdlc-kit schema: `stack-pack/agentic-rails-pack/pack.yml`. The kit's loader admits it. The directory name must equal the id (`agentic-rails-pack`), which is why the file no longer sits directly under `stack-pack/`.
