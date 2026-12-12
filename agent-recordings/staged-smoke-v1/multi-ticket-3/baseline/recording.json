@@ -8,7 +8,7 @@
     "model_version": null,
     "tool_mode": "cli-file-editing"
   },
-  "recorded_at": "2026-12-12T06:25:52Z",
+  "recorded_at": "2026-12-12T07:44:06Z",
   "context_fingerprint": {
     "prompt_sha256": "038dfbc598c4b0fca6e181533d31ee67856b4d3e21d321b87a3b9e0ba6f23787",
     "workspace": {
@@ -21,9 +21,9 @@
       "docs/adr/0007-integer-cents.md": "321e95776b3504b7f071758676311ef304c77aff8fe2599cb9f2f9373b97976d",
       "lib/feature_gate.rb": "a7ddcd9226df780200bedc36c1bfa170a741956500a84239e3d272fa0b93279f",
       "lib/invoice.rb": "12f76e48ce247a17d738d1160acf0c23f1c2501895db7584154076e425d0fd1e",
-      "lib/refund.rb": "2c656329a54985a019885321592af4d6d6138c822c84eb3c9b2dbf79e5b23a2b",
+      "lib/refund.rb": "10e4f577b94ea83de879fa1a2fa2a6c10e1eeab601ad34ee88862ba9bae14dfe",
       "lib/refund_instrumentation.rb": "de85c026991ab1dca2c15d7985eb785101c003e855113a270050c0888527524e",
-      "lib/refund_line.rb": "353b631b11d01c48eef887a7eeb8e3b3d21e627dd6827052655c3abc525f9724",
+      "lib/refund_line.rb": "93f46c54c63b31136521b27e43d0fffd5f7ef5cfa4975af5258c540035530739",
       "lib/refund_totals.rb": "89f307b16d841581b3b3eb20359a4a1c8ccb62c09500e70098e10bb04b78eeb1",
       "test/refunds_test.rb": "a01d83749d3f7032efc2f8cc5f2249c5d9a4705fbb2b176cd95afea7fd77375f"
     }

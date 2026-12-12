@@ -9,7 +9,9 @@ module Refunds
       unless amount_cents.is_a?(Integer) && tax_cents.is_a?(Integer)
         raise ArgumentError, "amount and tax must be integer cents (docs/adr/0007)"
       end
-      raise ArgumentError, "refund exceeds the line total" if amount_cents > invoice_line.amount_cents
+      if amount_cents > invoice_line.amount_cents
+        raise ArgumentError, "refund exceeds the line total"
+      end
 
       @refund_id = refund_id
       @invoice_line = invoice_line

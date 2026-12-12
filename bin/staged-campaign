@@ -27,8 +27,8 @@ options = { root: default_root, campaign: nil, recordings: nil, recordings_dir: 
             capture_set: nil, solutions: nil }
 
 OptionParser.new do |opts|
-  opts.banner = "usage: ruby bin/staged-campaign" \
-                " [--recordings SET | --capture-set SET --solutions DIR]"
+  opts.banner = "usage: ruby bin/staged-campaign " \
+                "[--recordings SET | --capture-set SET --solutions DIR]"
   opts.on("--campaign PATH", "Staged campaign manifest (default: benchmarks/staged)") do |v|
     options[:campaign] = v
   end

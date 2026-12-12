@@ -9,7 +9,9 @@ module Refunds
     attr_reader :id, :invoice, :amount_cents, :lines
 
     def initialize(id, invoice, amount_cents: nil, lines: [])
-      raise ArgumentError, "amount must be integer cents" unless amount_cents.nil? || amount_cents.is_a?(Integer)
+      unless amount_cents.nil? || amount_cents.is_a?(Integer)
+        raise ArgumentError, "amount must be integer cents"
+      end
 
       @id = id
       @invoice = invoice
