@@ -138,7 +138,7 @@ commands.each do |command|
   if command.fetch("runs_in") != "consumer-project"
     errors << "command #{command_id} runs_in must be consumer-project"
   end
-  if command.fetch("purpose").to_s.empty()
+  if command.fetch("purpose").to_s.empty?
     errors << "command #{command_id} purpose must be a non-empty string"
   end
 end
