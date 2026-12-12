@@ -84,6 +84,7 @@ class StagedHarnessSystemTest < Minitest::Test
 
     expected = %w[staged-feature-contract staged-multi-ticket-contract]
     assert_equal expected, campaign.fetch("evaluations")
+
     assert File.file?(File.join(ROOT, campaign.fetch("verifier")))
   end
 

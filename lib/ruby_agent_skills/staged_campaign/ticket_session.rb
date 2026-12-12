@@ -61,17 +61,21 @@ module RubyAgentSkills
     end
 
     def write_recording(ticket_id, fingerprint, solutions)
-      body = { "recording_schema_version" => RECORDING_SCHEMA_VERSION,
-               "evaluation" => ticket_id,
-               "configuration" => "baseline",
-               "agent" => RECORDING_AGENT.dup,
-               "recorded_at" => Time.now.utc.iso8601,
-               "context_fingerprint" => fingerprint,
-               "files" => gather_files(solutions) }
+      body = recording_body(ticket_id, fingerprint, solutions)
       dir = File.join(@recordings_root, @options[:capture_set].to_s)
       destination = File.join(dir, ticket_id, "baseline", "recording.json")
       FileUtils.mkdir_p(File.dirname(destination))
       File.write(destination, "#{JSON.pretty_generate(body)}\n", encoding: "UTF-8")
+    end
+
+    def recording_body(ticket_id, fingerprint, solutions)
+      { "recording_schema_version" => RECORDING_SCHEMA_VERSION,
+        "evaluation" => ticket_id,
+        "configuration" => "baseline",
+        "agent" => RECORDING_AGENT.dup,
+        "recorded_at" => Time.now.utc.iso8601,
+        "context_fingerprint" => fingerprint,
+        "files" => gather_files(solutions) }
     end
 
     def replay(ticket_id, session, session_root, prompt_path)

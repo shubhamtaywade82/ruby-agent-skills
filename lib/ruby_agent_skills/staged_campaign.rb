@@ -78,12 +78,17 @@ module RubyAgentSkills
 
     def eval_path(eval_id)
       path = Dir[File.join(@root, "evals", "staged", "*.yml")].find do |candidate|
-        data = YAML.safe_load(File.read(candidate, encoding: "UTF-8"), permitted_classes: [],
-                                                                 aliases: false)
-        data["id"].to_s == eval_id.to_s
+        eval_entry_id(candidate) == eval_id.to_s
       end
       abort "no public evaluation for #{eval_id}" unless path
       path
+    end
+
+    def eval_entry_id(candidate)
+      data = YAML.safe_load(
+        File.read(candidate, encoding: "UTF-8"), permitted_classes: [], aliases: false
+      )
+      data["id"].to_s
     end
 
     def write_report(report)
