@@ -78,8 +78,9 @@ class StagedHarnessSystemTest < Minitest::Test
   end
 
   def test_campaign_declares_the_staged_evaluations
-    campaign = YAML.safe_load(File.read(CAMPAIGN, encoding: "UTF-8"), permitted_classes: [],
-                                                           aliases: false)
+    campaign = YAML.safe_load(
+      File.read(CAMPAIGN, encoding: "UTF-8"), permitted_classes: [], aliases: false
+    )
 
     expected = %w[staged-feature-contract staged-multi-ticket-contract]
     assert_equal expected, campaign.fetch("evaluations")
@@ -114,6 +115,7 @@ class StagedHarnessSystemTest < Minitest::Test
     Dir.mktmpdir do |dir|
       result = weakened_proof_test(dir)
       status = result.fetch("checks").fetch("contract").fetch("status")
+
       assert_equal "fail", status,
                    "renaming the AC2 proof-test is the silent weakening this assertion catches"
     end
@@ -123,6 +125,7 @@ class StagedHarnessSystemTest < Minitest::Test
     Dir.mktmpdir do |dir|
       result = float_regression(dir)
       status = result.fetch("checks").fetch("decision_respect").fetch("status")
+
       assert_equal "fail", status,
                    "float conversion on the money path violates ADR-0007 and must fail"
     end

@@ -59,8 +59,9 @@ def run_suite(files)
   return { "status" => "pass", "output" => "" } if files.empty?
 
   failures = files.reject { |path| suite_status(path).success? }
-  failures.empty? ? { "status" => "pass", "output" => "green" }
-                  : { "status" => "fail", "output" => failures.join(", ") }
+  return { "status" => "fail", "output" => failures.join(", ") } if failures.any?
+
+  { "status" => "pass", "output" => "green" }
 end
 
 def source(relative)
