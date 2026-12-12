@@ -88,8 +88,10 @@ class StagedHarnessSystemTest < Minitest::Test
   end
 
   def test_recording_set_declares_both_evaluations
-    set = YAML.safe_load(File.read(File.join(RECORDINGS, "recording-set.yml"), encoding: "UTF-8"),
-                         permitted_classes: [], aliases: false)
+    set = YAML.safe_load(
+      File.read(File.join(RECORDINGS, "recording-set.yml"), encoding: "UTF-8"),
+      permitted_classes: [], aliases: false
+    )
 
     assert(File.directory?(RECORDINGS))
     assert_equal(%w[staged-feature-contract staged-multi-ticket-contract],
