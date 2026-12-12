@@ -1,3 +1,16 @@
+## Iteration 207 — Stack pack: the kit's `pack.yml` replaces the provisional manifest
+
+- The stack pack now uses the agentic-sdlc-kit schema: `stack-pack/agentic-rails-pack/pack.yml`. The kit's loader admits it. The directory name must equal the id (`agentic-rails-pack`), which is why the file no longer sits directly under `stack-pack/`.
+- The pack claims the stack `agentic-rails` and **supersedes the shipped `ruby-rails` pack**. Where its detection holds (`config/application.rb` and `Gemfile`), `ruby-rails`' claim is removed. Its `codeIntelligence` contribution (rails-flow-explorer) is carried over, so superseding does not drop the integration.
+- Test command is `bundle exec rspec` when `.rspec` is present, otherwise `bin/rails test`. Lint is `bundle exec rubocop` when `.rubocop.yml` is present.
+- Retired: `stack-pack/manifest.yml` (api_version 1), `bin/stack-pack-verify`, `scripts/audit_stack_pack_manifest.rb`, and their two system tests. The six-method SDK proposal in the old schema was not implemented by the kit; the kit's loader is the interface now.
+- New: `scripts/kit_stack_pack_conformance.rb` mirrors the kit's strict shape locally (unknown keys, id-to-directory rule, detection and `when` references, supersedes self-reference, argv shape, retired-file refusal). `test/kit_stack_pack_conformance_system_test.rb` covers each refusal. The kit's loader remains the authority.
+- CI: `stack-pack-contract` runs the local mirror. New `kit-pack-conformance` job builds the kit at a pinned commit (`KIT_REF`) and runs `kit packs install` on the pack.
+- Scanner policy is deliberately not in the pack. The kit's schema has no scanner field; scanner defaults are kit data.
+- `docs/STACK_PACK_SCHEMA.md` rewritten to describe the kit format. RFC 0001 is kept as history.
+
+Verified in this iteration: `bin/validate` was green before the change (exit 0). Afterwards the conformance test and the mirror pass, and the kit's loader admits the pack and resolves `ruby-rails` as suppressed in a Rails-shaped project. The `kit-pack-conformance` job has not run on GitHub.
+
 ## Iteration 206 — RFC 0001 Phase 5: the identity switch, complete
 
 - Executed the gated Phase 5 with its precondition met (Phases 1-4 merged and stable, 11/11 CI green on each) and its approval on record (the maintainer's original directive naming the rename): the repository was renamed **shubhamtaywade82/ruby-agent-skills -> shubhamtaywade82/agentic-rails-pack** through the admin API. Verified: every old URL (web, git, API, tags, release assets) 301-redirects to the new slug; the published v1.6.0 tag, archives, and SHA256SUMS keep resolving.
