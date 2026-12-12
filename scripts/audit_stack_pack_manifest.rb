@@ -1,4 +1,3 @@
-#!/usr/bin/env ruby
 # frozen_string_literal: true
 
 require "optparse"
@@ -9,7 +8,8 @@ require "yaml"
 # error, not silently ignored -- and every referenced path must resolve inside
 # this repository. The schema is documented in docs/STACK_PACK_SCHEMA.md. The
 # kit executes only its own adapter; nothing in the manifest ships executable
-# content to the kit.
+# content to the kit. Invoked via `ruby` from bin/validate (no shebang: the
+# file is data-checked Ruby, and the contents API commits it mode 100644).
 
 default_root = File.expand_path("..", __dir__)
 options = { root: default_root }
