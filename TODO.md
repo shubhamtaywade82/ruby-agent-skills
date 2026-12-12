@@ -1,4 +1,8 @@
-## Current work — Iteration 202
+## Current work — Iteration 203
+
+- [x] Iteration 203 landed: RFC 0001 adopted (Phase 0, PR #132) — the in-place evolution into agentic-rails-pack proceeds as the six-phase plan; the rename itself stays gated as Phase 5.
+- [x] Phase 1 landed (PR #133): stack-pack manifest v1 + pack-side schema audit + contract test + docs/STACK_PACK_SCHEMA.md; system/contract tests 124 -> 125.
+- [x] Phase 2 landed (PR #134): SDK conformance self-check (bin/stack-pack-verify, executable) + two-class conformance system test + the stack-pack-contract CI job; 11/11 CI checks green on the 3.2/3.3/3.4 matrix; system/contract tests 125 -> 126.
 
 - [x] Iteration 184 landed: the `event-driven-messaging` campaign merged as PR #102 (four fixtures, controls green through the real verifier, main CI green on the merge commit).
 - [x] Iteration 185 landed: the `distributed-systems` and `reliability` campaigns merged as PR #103 (seven fixtures, controls green through the real verifiers, main CI green on the merge commit).
